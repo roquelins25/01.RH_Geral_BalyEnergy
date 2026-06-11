@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "9a41232188e0423e1bed",
+  "position": {
+    "x": 88.618518052872815,
+    "y": 88.398543676666208,
+    "z": 8000,
+    "height": 98.561484918793511,
+    "width": 224.86781799686833,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "Admitidos",
+    "groupMode": "ScaleMode"
+  }
+}

@@ -1,0 +1,114 @@
+table USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS
+	lineageTag: 23c688ac-5080-4db1-9c10-cc65a74e9467
+
+	column codccu
+		dataType: string
+		lineageTag: dd3b52de-0702-4fa7-be66-06e11b2f032b
+		summarizeBy: none
+		sourceColumn: codccu
+
+		annotation SummarizationSetBy = Automatic
+
+	column nomccu
+		dataType: string
+		lineageTag: a3dcc856-a70c-40c3-b47c-daad6bf69392
+		summarizeBy: none
+		sourceColumn: nomccu
+
+		annotation SummarizationSetBy = Automatic
+
+	column numcad
+		dataType: int64
+		formatString: 0
+		lineageTag: 36d017cc-30b9-4a5d-b507-073615a8957d
+		summarizeBy: none
+		sourceColumn: numcad
+
+		annotation SummarizationSetBy = Automatic
+
+	column nomfun
+		dataType: string
+		lineageTag: da020d30-17ab-408f-8c2a-c09a8e3d9fb8
+		summarizeBy: none
+		sourceColumn: nomfun
+
+		annotation SummarizationSetBy = Automatic
+
+	column sinal
+		dataType: string
+		lineageTag: c66a3d98-5971-4070-bb02-44a3bfbe7ad4
+		summarizeBy: none
+		sourceColumn: sinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 343e4efd-4828-4838-b484-1cf919ba8ac5
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: ce3080ab-f9d2-4828-a620-93c3c2fe7f3c
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = User
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: b15c0b52-4499-4a24-aaa7-5a0a0fd7371d
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = User
+
+	column horaapuradaint
+		dataType: int64
+		lineageTag: 6f09240d-30aa-438c-9ca5-484c79417308
+		summarizeBy: sum
+		sourceColumn: horaapuradaint
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column horaapurada
+		dataType: string
+		lineageTag: 855abb9a-1c19-4c1d-9e0a-30a5eb734e0b
+		summarizeBy: none
+		sourceColumn: horaapurada
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 773f0ba0-bbcd-4a2b-9b53-9d0faf53c97d
+		summarizeBy: none
+		sourceColumn: DATA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS = m
+		mode: import
+		queryGroup: Bases
+		source =
+				let
+				    Fonte = Sql.Databases("192.168.15.232"),
+				    vetorh = Fonte{[Name="vetorh"]}[Data],
+				    dbo_USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS = vetorh{[Schema="dbo",Item="USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS"]}[Data],
+				    #"Coluna Personalizada Adicionada" = Table.AddColumn(dbo_USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS, "DATA", each Text.Combine({"01/", Text.PadStart(Text.From([mes], "pt-BR"), 2, "0"), "/", Text.From([ano], "pt-BR")}), type text),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna Personalizada Adicionada",{{"DATA", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,66 @@
+{
+  "name": "Custom",
+  "textClasses": {
+    "label": {
+      "color": "#000000",
+      "fontSize": 10
+    },
+    "callout": {
+      "color": "#000000",
+      "fontSize": 25
+    },
+    "title": {
+      "color": "#000000",
+      "fontSize": 10
+    },
+    "header": {
+      "color": "#000000",
+      "fontFace": "'Segoe UI Bold', wf_segoe-ui_bold, helvetica, arial, sans-serif"
+    }
+  },
+  "dataColors": [
+    "#26B5A5",
+    "#FF7373",
+    "#0085B2",
+    "#C9F1EC",
+    "#77DDD0",
+    "#2B776D",
+    "#455855",
+    "#D73333"
+  ],
+  "neutral": "#F3F3F3",
+  "good": "#22F058",
+  "minimum": "#FF7373",
+  "center": "#F3F3F3",
+  "maximum": "#26B5A5",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "outspacePane": [
+          {
+            "backgroundColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#000000"
+              }
+            }
+          }
+        ],
+        "filterCard": [
+          {
+            "$id": "Applied",
+            "foregroundColor": {
+              "solid": {
+                "color": "#000000"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

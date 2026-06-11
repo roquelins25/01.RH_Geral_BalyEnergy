@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "2fda66a26589bc668080",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 20000,
+    "height": 720,
+    "width": 1279.5073891625616,
+    "tabOrder": 6000
+  },
+  "visualGroup": {
+    "displayName": "Quadro",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Clique com Botão Direito para ter mais informações'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "isHidden": true
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "0f6a34e323ff76acbef8",
+  "position": {
+    "x": 86.009852216748769,
+    "y": 54.088669950738918,
+    "z": 4000,
+    "height": 101.97044334975369,
+    "width": 229.65517241379311,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "Turnover",
+    "groupMode": "ScaleMode"
+  }
+}

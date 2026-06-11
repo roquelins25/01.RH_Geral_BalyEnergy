@@ -1,0 +1,534 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "bde41a6ce7e245d4a70e",
+  "position": {
+    "x": 71.832946635730863,
+    "y": 126.12529002320186,
+    "z": 2000,
+    "height": 517.86542923433876,
+    "width": 1125.1044083526683,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "decompositionTreeVisual",
+    "query": {
+      "queryState": {
+        "Analyze": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Headcount"
+                }
+              },
+              "queryRef": "_Medidas.Headcount",
+              "nativeQueryRef": "Headcount"
+            }
+          ]
+        },
+        "ExplainBy": {
+          "projections": [
+            {
+              "field": {
+                "GroupRef": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_COLAB_INFO"
+                    }
+                  },
+                  "Property": "Setores",
+                  "GroupedColumns": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "USU_VIEW_COLAB_INFO"
+                          }
+                        },
+                        "Property": "CODCCU"
+                      }
+                    }
+                  ]
+                }
+              },
+              "queryRef": "USU_VIEW_COLAB_INFO.Setores",
+              "nativeQueryRef": "Setores",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_COLAB_INFO"
+                    }
+                  },
+                  "Property": "NOMFUN"
+                }
+              },
+              "queryRef": "USU_VIEW_COLAB_INFO.NOMFUN",
+              "nativeQueryRef": "NOMFUN",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_COLAB_INFO"
+                    }
+                  },
+                  "Property": "DESGRA"
+                }
+              },
+              "queryRef": "USU_VIEW_COLAB_INFO.DESGRA",
+              "nativeQueryRef": "Escolaridade",
+              "active": false,
+              "displayName": "Escolaridade"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_COLAB_INFO"
+                    }
+                  },
+                  "Property": "TIPSEX"
+                }
+              },
+              "queryRef": "USU_VIEW_COLAB_INFO.TIPSEX",
+              "nativeQueryRef": "Sexo",
+              "active": false,
+              "displayName": "Sexo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_COLAB_INFO"
+                    }
+                  },
+                  "Property": "TITCAR"
+                }
+              },
+              "queryRef": "USU_VIEW_COLAB_INFO.TITCAR",
+              "nativeQueryRef": "Cargo",
+              "active": false,
+              "displayName": "Cargo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Indice_tempo"
+                    }
+                  },
+                  "Property": "TEMPO"
+                }
+              },
+              "queryRef": "Indice_tempo.TEMPO",
+              "nativeQueryRef": "Tempo",
+              "active": false,
+              "displayName": "Tempo"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "MÉDIA SALARY"
+                }
+              },
+              "queryRef": "_Medidas.MÉDIA SALARY",
+              "nativeQueryRef": "Média Salarial",
+              "displayName": "Média Salarial"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Salario"
+                }
+              },
+              "queryRef": "_Medidas.Salario",
+              "nativeQueryRef": "Salario"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Headcount"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "ExplainBy"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "USU_VIEW_COLAB_INFO.Setores"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_COLAB_INFO"
+                    }
+                  },
+                  "Property": "Setores"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "USU_VIEW_COLAB_INFO.NOMFUN"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "USU_VIEW_COLAB_INFO.DESGRA"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_COLAB_INFO"
+                    }
+                  },
+                  "Property": "DESGRA"
+                }
+              }
+            ]
+          },
+          {
+            "queryRefs": [
+              "USU_VIEW_COLAB_INFO.TIPSEX"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_COLAB_INFO"
+                    }
+                  },
+                  "Property": "TIPSEX"
+                }
+              }
+            ]
+          },
+          {
+            "queryRefs": [
+              "USU_VIEW_COLAB_INFO.TITCAR"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_COLAB_INFO"
+                    }
+                  },
+                  "Property": "TITCAR"
+                }
+              }
+            ]
+          },
+          {
+            "queryRefs": [
+              "Indice_tempo.TEMPO"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Indice_tempo"
+                    }
+                  },
+                  "Property": "TEMPO"
+                }
+              }
+            ]
+          }
+        ],
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Financeiro'"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
+      }
+    ],
+    "objects": {
+      "tree": [
+        {
+          "properties": {
+            "effectiveBarsPerLevel": {
+              "expr": {
+                "Literal": {
+                  "Value": "6L"
+                }
+              }
+            },
+            "connectorType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'round'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "categoryLabelBold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "insights": [
+        {
+          "properties": {
+            "isAINode": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Indice_tempo"
+                          }
+                        },
+                        "Property": "TEMPO"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'1 - 4 Anos'"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "USU_VIEW_COLAB_INFO"
+                          }
+                        },
+                        "Property": "TIPSEX"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Masculino'"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "USU_VIEW_COLAB_INFO"
+                          }
+                        },
+                        "Property": "DESGRA"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'2º Grau Completo'"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "USU_VIEW_COLAB_INFO"
+                          }
+                        },
+                        "Property": "TITCAR"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Promotor De Vendas'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "dataBars": [
+        {
+          "properties": {
+            "dataBarWidthPercent": {
+              "expr": {
+                "Literal": {
+                  "Value": "150L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Botão Direto para Mais Informações'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Default'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "showTooltipButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showSmartNarrativeButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "2fda66a26589bc668080"
+}

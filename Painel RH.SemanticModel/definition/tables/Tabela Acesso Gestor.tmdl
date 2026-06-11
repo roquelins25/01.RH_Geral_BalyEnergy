@@ -1,0 +1,58 @@
+table 'Tabela Acesso Gestor'
+	lineageTag: 6fe5e421-32f6-4251-aede-aea79ab3e5fb
+
+	column 'Cod.CC'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ff603d3-a563-44ba-84a5-b696c513d5d9
+		summarizeBy: none
+		sourceColumn: Cod.CC
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomCC
+		dataType: string
+		lineageTag: 8574d67d-5318-40e3-83b5-8c8a384f402b
+		summarizeBy: none
+		sourceColumn: NomCC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gestor
+		dataType: string
+		lineageTag: f43a534b-9984-4aef-b37d-62ffb2699d8e
+		summarizeBy: none
+		sourceColumn: Gestor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subsetor
+		dataType: string
+		lineageTag: 4f61e892-8b23-4ae3-bada-c213e3710616
+		summarizeBy: none
+		sourceColumn: Subsetor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Senha
+		dataType: int64
+		formatString: 0
+		lineageTag: d89b2f80-5a01-4d39-b9da-a1b585114e7f
+		summarizeBy: none
+		sourceColumn: Senha
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tabela Acesso Gestor' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("lZbBbuIwEIZfxeJcrUiw4+SYLVEVCQoNsLtS1cOQuGCtE7NOUlV73UMfZR+EF6vttEvSpSK5jcGf5x/Pz5j7+1HgjK5GNzUoXoGOEngEJnSwipJv8fFlsdIx9V1n9HB1P3LGY728lvlBQWl2swIsttosk3ge3a7tfhdjave7xOwPRS6fdYJHyGQfKDDQDLZSQSUVN8wNrwU3zN0mnMXTcBrpOPBJYImJY2WByBhXZlf0pGP5oQqP+pNmu1W1VOwACo5/Qdp0XBjyR5gslmEShzrGhJIG8K0iXuwBOSgqnqBk+oMpFFwYeJksppvjy/HPQi8mmHgNFXSo/ACprCBnRSUvw3jchhNZ1QJ2LO8Beidw0lsrph1qoFa/DQ/QSlpF4t5aidumhqQjJ5D0T+d1qGFXQ2gbHqK1ZR6vt1ZvcqJofwp3qGEVeqQND6jQa12N31+r36EGag3a8ACt1A6YqKwgBYkyhtZ6NDVZzSrc1Xbq1Iqn5pB5eLtZR7fvxxDs4uYY2545S3W2FFBcZHVZKQ6iF9xMrfTQY4RS69m7GgTPIGMXBygN3uqTv2rW43zfOmYJlR3OF94MPHYGznMHY4O8N6goUdOzOEZf2VaXVKK7Wl8+K9uta2f/1zmnMYw2Chd7sO+DnqdLJbM6BXkZp9ala5YWUsgdB8RytGK7LyiTxgRbEHsDR7qagv3fPcd1354o3cfTQB+f8fvZ/BNCuthnhv+E9jr0WcefJyk15JSVlX4XFe9lb9f+SsL6mevbUEj/TWAqbdy93gM3zbpezKPkOg5nJpn7lsz1AnMqqJ+s4sVOx9+ZqGSBVuk+59XvD18G5r15eHgF", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Cod.CC = _t, NomCC = _t, Gestor = _t, Subsetor = _t, Senha = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Cod.CC", Int64.Type}, {"Senha", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

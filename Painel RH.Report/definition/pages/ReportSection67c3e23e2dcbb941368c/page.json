@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSection67c3e23e2dcbb941368c",
+  "displayName": "Horas Apuradas",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'p4.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "p428057542385786816.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "7b96f7e97728c4a65501",
+      "target": "1678d48d9f69ca52221b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a81453a2962cfec5c7de",
+      "target": "1678d48d9f69ca52221b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a81453a2962cfec5c7de",
+      "target": "60ff913f92007092b2d1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7b96f7e97728c4a65501",
+      "target": "60ff913f92007092b2d1",
+      "type": "DataFilter"
+    }
+  ]
+}

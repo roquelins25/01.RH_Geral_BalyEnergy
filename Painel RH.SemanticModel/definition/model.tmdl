@@ -1,0 +1,54 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Bases
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation PBI_QueryOrder = ["USU_VIEW_FALTAS","USU_VIEW_BATIDAS","USU_VIEW_COLAB_INFO","USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS","USU_VIEW_REIS_TURNOVER","D_Calendario","_Medidas","USU_VIEW_MOT_DEMISSAO","Indice_tempo","Faixa_Etaria","Data_Atualizacao","Feriados","USU_VIEW_EXTRA_PAGO","Tabela Acesso Gerentes","Data_Atualização","Tabela Acesso Gestor"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+annotation __TEdtr = 1
+
+ref table DateTableTemplate_14ce9868-d8ad-4a79-b2de-758f8bfd9ef5
+ref table USU_VIEW_COLAB_INFO
+ref table USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS
+ref table USU_VIEW_REIS_TURNOVER
+ref table D_Calendario
+ref table LocalDateTable_4428a1a5-3b5a-47e0-b488-1bca57253ffa
+ref table LocalDateTable_857c8a2d-ae1e-4560-85b0-207080b44312
+ref table _Medidas
+ref table USU_VIEW_MOT_DEMISSAO
+ref table Indice_tempo
+ref table Faixa_Etaria
+ref table USU_VIEW_BATIDAS
+ref table Data_Atualizacao
+ref table LocalDateTable_0c20ff5b-22b7-4ce6-a4dc-ac4cb7c68f6d
+ref table Feriados
+ref table LocalDateTable_7c98a06e-f34b-4cef-aa45-e2fc06a951d1
+ref table LocalDateTable_ed4ab11c-bd96-4f5f-ad33-80e189b85162
+ref table LocalDateTable_a6a2beda-2b00-460d-928e-262b123dab8b
+ref table LocalDateTable_1dc2e597-18b4-4b1f-b06f-049c67c4376a
+ref table LocalDateTable_dc400d97-7218-4fbe-ba16-ba90ea36270d
+ref table LocalDateTable_3341e33e-b772-47e0-845f-28d8d93e636d
+ref table LocalDateTable_3d9287db-e1c6-4a80-8126-6abc14d60cbf
+ref table LocalDateTable_c137e358-0094-40cd-9df4-f9e219ceb42c
+ref table USU_VIEW_FALTAS
+ref table LocalDateTable_bcda3087-00e4-4f79-a46b-4b66b3c5af3d
+ref table USU_VIEW_EXTRA_PAGO
+ref table Senhas
+ref table 'Tabela Acesso Gerentes'
+ref table Data_Atualização
+ref table LocalDateTable_87a6cb77-b2e8-46a4-ab37-cbedd64db456
+ref table 'Tabela Acesso Gestor'
+
+ref cultureInfo pt-BR
+

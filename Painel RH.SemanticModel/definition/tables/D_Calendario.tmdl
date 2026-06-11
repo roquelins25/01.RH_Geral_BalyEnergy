@@ -1,0 +1,172 @@
+table D_Calendario
+	lineageTag: 972ce09d-bdad-4b61-a5cc-f77f93317d8c
+
+	measure Total_Dias =
+			
+			COUNTROWS(D_Calendario)
+		formatString: 0
+		lineageTag: 8565a097-0522-4504-9553-68950a1cc019
+
+	measure total_dias_uteis =
+			
+			CALCULATE(
+			    [Total_Dias],
+			    D_Calendario[Dias Uteis] = "S")
+		formatString: 0
+		lineageTag: f223bf3a-0e2c-4cf1-b1b7-04e008f8f234
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d761d7f8-62c5-4231-92a9-50f02e23d20e
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: 7382fe3a-5fba-4036-a4ce-161f35f82248
+			defaultHierarchy: LocalDateTable_4428a1a5-3b5a-47e0-b488-1bca57253ffa.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: f4fdffce-27ae-4e44-ae88-c8de67b09df1
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: int64
+		formatString: 0
+		lineageTag: cd0f58d3-e0de-4eed-9fe9-850f2f8b2d32
+		summarizeBy: sum
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Mês'
+		dataType: string
+		lineageTag: fbb2ede8-b3d3-4aad-a306-499d20c03cbf
+		summarizeBy: none
+		sourceColumn: Nome do Mês
+		sortByColumn: Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		dataType: int64
+		formatString: 0
+		lineageTag: 5dad63eb-3c8a-42af-a907-3096fddcd7fb
+		summarizeBy: sum
+		sourceColumn: Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semestre
+		dataType: string
+		lineageTag: e06f7070-cc85-4b5c-a6be-9cdff6e5d7ed
+		summarizeBy: none
+		sourceColumn: Semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: string
+		lineageTag: d8ba3ae9-ed86-4bd5-9bf9-2683f5e57e8e
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês-Ano
+		dataType: string
+		lineageTag: 20f37b30-ecb0-4e85-acdc-2f3cd51161de
+		summarizeBy: none
+		sourceColumn: Mês-Ano
+		sortByColumn: Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesAnoClassificacao
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b169161-ab8a-4a4a-80e4-09eac932324b
+		summarizeBy: sum
+		sourceColumn: MesAnoClassificacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Competencia
+		dataType: string
+		lineageTag: 09d558fb-8c36-430a-8976-9d09ac51dcf3
+		summarizeBy: none
+		sourceColumn: Competencia
+		sortByColumn: Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dias Uteis'
+		dataType: string
+		lineageTag: 34aa3126-66c0-4924-8ff3-8dd94374db6e
+		summarizeBy: none
+		sourceColumn: Dias Uteis
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_Calendario = m
+		mode: import
+		source =
+				let
+				//Menor data da Lista
+				    DataMinima = List.Min(USU_VIEW_COLAB_INFO[DATADM]),
+				    AnoMinimo = Date.Year(DataMinima),
+				// Maior data da Lista
+				    DataMax = DateTimeZone.SwitchZone(DateTimeZone.LocalNow(),-3),
+				    AnoMax = Date.Year(DataMax),
+				// Duaração de Dias entre as datas
+				    Duracao = Duration.Days(#date(AnoMax,12,31) - #date(AnoMinimo,1,1))+1,
+				// Criação da Tabela
+				    Fonte = List.Dates(#date(AnoMinimo,1,1),Duracao,#duration(1,0,0,0)),
+				//Converter para Tabela
+				    ConverterParaTabela = Table.FromList(Fonte, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				//Nome da Coluna
+				    TransformarEmData = Table.TransformColumnTypes(ConverterParaTabela,{{"Column1", type date}}),
+				    NomeAlterado = Table.RenameColumns(TransformarEmData,{{"Column1", "Data"}}),
+				// Colunas
+				    ColAno = Table.AddColumn(NomeAlterado, "Ano", each Date.Year([Data]), Int64.Type),
+				    ColMes = Table.AddColumn(ColAno, "Mês", each Date.Month([Data]), Int64.Type),
+				    NomeMes = Table.AddColumn(ColMes, "Nome do Mês", each Date.MonthName([Data]), type text),
+				    NomeMesMaiusculo = Table.TransformColumns(NomeMes,{{"Nome do Mês", Text.Proper, type text}}),
+				    MesAbrev = Table.TransformColumns(NomeMesMaiusculo, {{"Nome do Mês", each Text.Start(_, 3), type text}}),
+				    ColDia = Table.AddColumn(MesAbrev, "Dia", each Date.Day([Data]), Int64.Type),
+				    ColSemestre = Table.AddColumn(ColDia, "Semestre", each if [Mês] <= 6 then "Sem1" else "Sem2"),
+				    ColTrimestre = Table.AddColumn(ColSemestre, "Trimestre", each if [Mês] <= 3 then "Tri1" else if [Mês] <= 6 then "Tri2" else if [Mês] <= 9 then "Tri3" else "Tri4"),
+				    ColMesAno = Table.AddColumn(ColTrimestre, "Mês-Ano", each Text.Combine({[Nome do Mês], "-", Text.From([Ano], "pt-BR")}), type text),
+				
+				    ColMesAnoClassificacao = Table.AddColumn(ColMesAno, "MesAnoClassificacao", each [Ano]*100+[Mês]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(ColMesAnoClassificacao,{{"Semestre", type text}, {"Trimestre", type text}, {"MesAnoClassificacao", Int64.Type}}),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(#"Tipo Alterado", "Mesclado", each Text.Combine({"0", Text.From([Mês], "pt-BR"), "/", Text.From([Ano], "pt-BR")}), type text),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Coluna Mesclada Inserida",{{"Mesclado", "Competencia"}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Colunas Renomeadas", {"Data"}, Feriados, {"Data"}, "Feriados", JoinKind.LeftOuter),
+				    #"Nome do Dia Inserido" = Table.AddColumn(#"Consultas Mescladas", "Nome do Dia", each Date.DayOfWeekName([Data]), type text),
+				    #"Feriados Expandido" = Table.ExpandTableColumn(#"Nome do Dia Inserido", "Feriados", {"Data"}, {"Feriados.Data"}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Feriados Expandido", "Personalizar", each if [Nome do Dia] = "sábado" or [Nome do Dia] = "domingo" then "não" else "sim"),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Personalização Adicionada", "Dias Uteis", each if [Personalizar] = "sim" and [Feriados.Data] is null then "S" else "N"),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Personalização Adicionada1",{"Feriados.Data", "Nome do Dia", "Personalizar"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Removidas",{{"Dias Uteis", type text}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_ResultType = Table
+

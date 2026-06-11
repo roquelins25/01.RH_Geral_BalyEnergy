@@ -1,0 +1,140 @@
+relationship db1ea971-74e6-4499-9abe-f20925cbcbe7
+	fromColumn: USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS.numcad
+	toColumn: USU_VIEW_COLAB_INFO.NUMCAD
+
+relationship 7382fe3a-5fba-4036-a4ce-161f35f82248
+	joinOnDateBehavior: datePartOnly
+	fromColumn: D_Calendario.Data
+	toColumn: LocalDateTable_4428a1a5-3b5a-47e0-b488-1bca57253ffa.Date
+
+relationship 682b09e9-7ff5-44d9-bede-8eb9da1290ce
+	joinOnDateBehavior: datePartOnly
+	fromColumn: USU_VIEW_COLAB_INFO.DATNAS
+	toColumn: LocalDateTable_857c8a2d-ae1e-4560-85b0-207080b44312.Date
+
+relationship e7bd92e4-3fe1-48b4-809f-b22c84f6869f
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromColumn: USU_VIEW_COLAB_INFO.DATADM
+	toColumn: D_Calendario.Data
+
+relationship 7a51316d-ce02-4563-a95a-eb37de58eec5
+	fromColumn: D_Calendario.Competencia
+	toColumn: USU_VIEW_REIS_TURNOVER.Competencia
+
+relationship f600b541-0051-4569-b16c-609d2baa4ab6
+	isActive: false
+	fromColumn: USU_VIEW_COLAB_INFO.DATAFA
+	toColumn: D_Calendario.Data
+
+relationship d300a799-578a-4ee3-a530-fd9ff60a2735
+	fromColumn: USU_VIEW_COLAB_INFO.FaixaEtaria
+	toColumn: Faixa_Etaria.Id
+
+relationship 094de23e-96e1-4fe3-9219-e9a37cc8a610
+	fromColumn: USU_VIEW_COLAB_INFO.indice
+	toColumn: Indice_tempo.ID
+
+relationship 7b70a74d-0166-4ef2-a249-92b1da916c3a
+	fromColumn: USU_VIEW_BATIDAS.datacc
+	toColumn: D_Calendario.Data
+
+relationship 1aec78bc-9e4e-456c-a741-acfdcbf1e187
+	fromColumn: USU_VIEW_BATIDAS.numcad
+	toColumn: USU_VIEW_COLAB_INFO.NUMCAD
+
+relationship 36135ec3-9214-4f35-913c-05e3d43241ee
+	fromColumn: USU_VIEW_COLAB_INFO.CAUDEM
+	toColumn: USU_VIEW_MOT_DEMISSAO.CAUDEM
+
+relationship a027b92c-22df-4e86-931f-2ebb042d61b3
+	fromColumn: USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS.DATA
+	toColumn: D_Calendario.Data
+
+relationship 698434a6-cc4a-4a6c-99aa-ec6ea68b4326
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Data_Atualizacao.'data atualizada'
+	toColumn: LocalDateTable_0c20ff5b-22b7-4ce6-a4dc-ac4cb7c68f6d.Date
+
+relationship ea8a0174-a365-4c53-aeb1-d8eeb23663c7
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Feriados.Data
+	toColumn: D_Calendario.Data
+
+relationship f8b30e76-2530-45ec-8467-10b17c37b13d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: USU_VIEW_BATIDAS.'HORAS.Column1'
+	toColumn: LocalDateTable_7c98a06e-f34b-4cef-aa45-e2fc06a951d1.Date
+
+relationship b7689926-4607-4646-90e8-8cb88dac983a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: USU_VIEW_BATIDAS.'HORAS.Column2'
+	toColumn: LocalDateTable_ed4ab11c-bd96-4f5f-ad33-80e189b85162.Date
+
+relationship a76e0400-f198-46e3-8f35-734538cad20e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: USU_VIEW_BATIDAS.'HORAS.Column3'
+	toColumn: LocalDateTable_a6a2beda-2b00-460d-928e-262b123dab8b.Date
+
+relationship f70b9975-2758-484b-97f7-6dff798b3d5b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: USU_VIEW_BATIDAS.'HORAS.Column4'
+	toColumn: LocalDateTable_1dc2e597-18b4-4b1f-b06f-049c67c4376a.Date
+
+relationship 60a33525-687e-408a-89c3-ba3dbc66a144
+	joinOnDateBehavior: datePartOnly
+	fromColumn: USU_VIEW_BATIDAS.'HORAS.Column5'
+	toColumn: LocalDateTable_dc400d97-7218-4fbe-ba16-ba90ea36270d.Date
+
+relationship 6bc19471-661a-40db-860b-08e517764a85
+	joinOnDateBehavior: datePartOnly
+	fromColumn: USU_VIEW_BATIDAS.'HORAS.Column6'
+	toColumn: LocalDateTable_3341e33e-b772-47e0-845f-28d8d93e636d.Date
+
+relationship 077abac7-4642-4267-9ccd-e7f9574d7ffd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: USU_VIEW_BATIDAS.'HORAS.Column7'
+	toColumn: LocalDateTable_3d9287db-e1c6-4a80-8126-6abc14d60cbf.Date
+
+relationship 7be5785f-f314-49d3-bf33-bc3909f21716
+	joinOnDateBehavior: datePartOnly
+	fromColumn: USU_VIEW_BATIDAS.'HORAS.Column8'
+	toColumn: LocalDateTable_c137e358-0094-40cd-9df4-f9e219ceb42c.Date
+
+relationship AutoDetected_aa8e6d7a-709e-4b82-b20b-4f8c7e9c0367
+	fromColumn: USU_VIEW_FALTAS.numcad
+	toColumn: USU_VIEW_COLAB_INFO.NUMCAD
+
+relationship b52dd0b1-a0ee-4e08-9717-8a83de212e77
+	fromColumn: USU_VIEW_FALTAS.datapu
+	toColumn: D_Calendario.Data
+
+relationship 16d19a2b-85be-41a8-9a05-c7879dae7695
+	joinOnDateBehavior: datePartOnly
+	fromColumn: USU_VIEW_FALTAS.batida_data_hora
+	toColumn: LocalDateTable_bcda3087-00e4-4f79-a46b-4b66b3c5af3d.Date
+
+relationship AutoDetected_7660c143-d431-4517-9e9f-14c58fe3bfc6
+	fromColumn: USU_VIEW_EXTRA_PAGO.numcad
+	toColumn: USU_VIEW_COLAB_INFO.NUMCAD
+
+relationship 223e4acb-1774-490b-af09-93319937e856
+	fromColumn: USU_VIEW_EXTRA_PAGO.Data
+	toColumn: D_Calendario.Data
+
+relationship a17391ed-6c21-45d0-9357-6506848456f3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Data_Atualização.'data atualizada'
+	toColumn: LocalDateTable_87a6cb77-b2e8-46a4-ab37-cbedd64db456.Date
+
+relationship 0e22d601-20ed-0c9c-531a-658068820e83
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Tabela Acesso Gerentes'.ID
+	toColumn: USU_VIEW_COLAB_INFO.Setores
+
+relationship 3fbf3be2-16ec-e64b-07a4-8ed5c0c8b392
+	fromColumn: USU_VIEW_COLAB_INFO.CODCCU
+	toColumn: 'Tabela Acesso Gestor'.'Cod.CC'
+

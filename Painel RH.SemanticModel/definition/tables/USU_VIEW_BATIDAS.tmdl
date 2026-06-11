@@ -1,0 +1,220 @@
+table USU_VIEW_BATIDAS
+	lineageTag: b459f59d-498e-4e14-96d5-9af3ee01d07a
+
+	column numcad
+		dataType: int64
+		formatString: 0
+		lineageTag: 08e4e04a-03ff-43fd-91cd-fd51eb4cbaf3
+		summarizeBy: none
+		sourceColumn: numcad
+
+		annotation SummarizationSetBy = Automatic
+
+	column datacc
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 399d6714-ee55-4611-a584-babcfcb3426c
+		summarizeBy: none
+		sourceColumn: datacc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HORAS.Column1'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 991f09e3-cd9e-4ccc-9d93-33360a75abc0
+		summarizeBy: none
+		sourceColumn: HORAS.Column1
+
+		variation Variation
+			isDefault
+			relationship: f8b30e76-2530-45ec-8467-10b17c37b13d
+			defaultHierarchy: LocalDateTable_7c98a06e-f34b-4cef-aa45-e2fc06a951d1.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HORAS.Column2'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 04d1ccdb-3b53-428a-8e53-046d15899432
+		summarizeBy: none
+		sourceColumn: HORAS.Column2
+
+		variation Variation
+			isDefault
+			relationship: b7689926-4607-4646-90e8-8cb88dac983a
+			defaultHierarchy: LocalDateTable_ed4ab11c-bd96-4f5f-ad33-80e189b85162.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HORAS.Column3'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: a2fdc266-afe7-439e-ba84-153539dea561
+		summarizeBy: none
+		sourceColumn: HORAS.Column3
+
+		variation Variation
+			isDefault
+			relationship: a76e0400-f198-46e3-8f35-734538cad20e
+			defaultHierarchy: LocalDateTable_a6a2beda-2b00-460d-928e-262b123dab8b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HORAS.Column4'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 8c4edad3-763a-48e7-8f33-f8ef6ffa52f1
+		summarizeBy: none
+		sourceColumn: HORAS.Column4
+
+		variation Variation
+			isDefault
+			relationship: f70b9975-2758-484b-97f7-6dff798b3d5b
+			defaultHierarchy: LocalDateTable_1dc2e597-18b4-4b1f-b06f-049c67c4376a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HORAS.Column5'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: e428bc2f-814c-416d-b6a4-8dc259635ba1
+		summarizeBy: none
+		sourceColumn: HORAS.Column5
+
+		variation Variation
+			isDefault
+			relationship: 60a33525-687e-408a-89c3-ba3dbc66a144
+			defaultHierarchy: LocalDateTable_dc400d97-7218-4fbe-ba16-ba90ea36270d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HORAS.Column6'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: c21c07aa-bfcb-4db2-80cf-be236ab149f8
+		summarizeBy: none
+		sourceColumn: HORAS.Column6
+
+		variation Variation
+			isDefault
+			relationship: 6bc19471-661a-40db-860b-08e517764a85
+			defaultHierarchy: LocalDateTable_3341e33e-b772-47e0-845f-28d8d93e636d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HORAS.Column7'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 7eacbd4c-7409-44c6-9b9c-56bbe2673512
+		summarizeBy: none
+		sourceColumn: HORAS.Column7
+
+		variation Variation
+			isDefault
+			relationship: 077abac7-4642-4267-9ccd-e7f9574d7ffd
+			defaultHierarchy: LocalDateTable_3d9287db-e1c6-4a80-8126-6abc14d60cbf.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HORAS.Column8'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: ffc8129e-c45d-40ac-9e11-cf14b4d393e5
+		summarizeBy: none
+		sourceColumn: HORAS.Column8
+
+		variation Variation
+			isDefault
+			relationship: 7be5785f-f314-49d3-bf33-bc3909f21716
+			defaultHierarchy: LocalDateTable_c137e358-0094-40cd-9df4-f9e219ceb42c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Personalizar
+		dataType: string
+		lineageTag: c911a233-2493-4b92-942d-93ebe5383e49
+		summarizeBy: none
+		sourceColumn: Personalizar
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'USU_VIEW_FALTAS.Falta'
+		dataType: string
+		lineageTag: 5f89650d-92bf-4041-8565-ca8e5b6691e4
+		summarizeBy: none
+		sourceColumn: USU_VIEW_FALTAS.Falta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'USU_VIEW_FALTAS.horaapurada'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 7e9d7df1-f52d-43dd-bc6f-8854d1e6139f
+		summarizeBy: none
+		sourceColumn: USU_VIEW_FALTAS.horaapurada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'horarios Geral' = ```
+			
+			var _col1 = 
+			IF(
+			    USU_VIEW_BATIDAS[HORAS.Column1] = BLANK(), BLANK(), FORMAT(USU_VIEW_BATIDAS[HORAS.Column1],"hh:mm:ss") )
+			var _col2 = 
+			IF(
+			    USU_VIEW_BATIDAS[HORAS.Column2] = BLANK(), BLANK(),  " - " & FORMAT(USU_VIEW_BATIDAS[HORAS.Column2],"hh:mm:ss")  )
+			var _col3 = 
+			IF(
+			    USU_VIEW_BATIDAS[HORAS.Column3] = BLANK(), BLANK(),  " - " & FORMAT(USU_VIEW_BATIDAS[HORAS.Column3],"hh:mm:ss")  )
+			var _col4 = 
+			IF(
+			    USU_VIEW_BATIDAS[HORAS.Column4] = BLANK(), BLANK(),  " - " & FORMAT(USU_VIEW_BATIDAS[HORAS.Column4],"hh:mm:ss")  )
+			var _col5 = 
+			IF(
+			    USU_VIEW_BATIDAS[HORAS.Column5] = BLANK(), BLANK(),  " - " & FORMAT(USU_VIEW_BATIDAS[HORAS.Column5],"hh:mm:ss")  )
+			var _col6 = 
+			IF(
+			    USU_VIEW_BATIDAS[HORAS.Column6] = BLANK(), BLANK(),  " - " & FORMAT(USU_VIEW_BATIDAS[HORAS.Column6],"hh:mm:ss")  )
+			var _col7 = 
+			IF(
+			    USU_VIEW_BATIDAS[HORAS.Column7] = BLANK(), BLANK(),  " - " & FORMAT(USU_VIEW_BATIDAS[HORAS.Column7],"hh:mm:ss")  )
+			var _col8 = 
+			IF(
+			    USU_VIEW_BATIDAS[HORAS.Column8] = BLANK(), BLANK(),  " - " & FORMAT(USU_VIEW_BATIDAS[HORAS.Column8],"hh:mm:ss")  )
+			RETURN
+			_col1 & _col2 & _col3 & _col4 & _col5 & _col6 & _col7 & _col8
+			```
+		dataType: string
+		lineageTag: ed0d2245-0b2b-4b74-9d6e-594557061e27
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition USU_VIEW_BATIDAS = m
+		mode: import
+		queryGroup: Bases
+		source =
+				let
+				    Fonte = Sql.Databases("192.168.15.232"),
+				    vetorh = Fonte{[Name="vetorh"]}[Data],
+				    dbo_USU_VIEW_BATIDAS = vetorh{[Schema="dbo",Item="USU_VIEW_BATIDAS"]}[Data],
+				    #"Colunas Removidas" = Table.RemoveColumns(dbo_USU_VIEW_BATIDAS,{"batida", "batida_time"}),
+				    #"Linhas Agrupadas" = Table.Group(#"Colunas Removidas", {"numcad", "datacc"}, {{"Contagem", each _, type table [numcad=nullable number, datacc=datetime, batida_data_hora=nullable datetime]}}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Linhas Agrupadas", "Personalizar", each Table.Sort([Contagem],{"batida_data_hora",Order.Ascending})),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Personalização Adicionada1", "HORAS", each Table.Skip(Table.Transpose([Personalizar]),2)),
+				    #"HORAS Expandido" = Table.ExpandTableColumn(#"Personalização Adicionada", "HORAS", {"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8"}, {"HORAS.Column1", "HORAS.Column2", "HORAS.Column3", "HORAS.Column4", "HORAS.Column5", "HORAS.Column6", "HORAS.Column7", "HORAS.Column8"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"HORAS Expandido",{{"HORAS.Column1", type datetime}, {"HORAS.Column2", type datetime}, {"HORAS.Column3", type datetime}, {"HORAS.Column4", type datetime}, {"HORAS.Column5", type datetime}, {"HORAS.Column6", type datetime}, {"HORAS.Column7", type datetime}, {"HORAS.Column8", type datetime}}),
+				    #"Linhas Classificadas" = Table.Sort(#"Tipo Alterado",{{"datacc", Order.Ascending}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Linhas Classificadas", {"numcad", "datacc"}, USU_VIEW_FALTAS, {"numcad", "datapu"}, "USU_VIEW_FALTAS", JoinKind.LeftOuter),
+				    #"USU_VIEW_FALTAS Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "USU_VIEW_FALTAS", {"horaapurada", "Falta"}, {"USU_VIEW_FALTAS.horaapurada", "USU_VIEW_FALTAS.Falta"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"USU_VIEW_FALTAS Expandido",{{"USU_VIEW_FALTAS.horaapurada", type time}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_ResultType = Table
+

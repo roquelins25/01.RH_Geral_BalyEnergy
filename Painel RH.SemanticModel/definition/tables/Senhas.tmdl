@@ -1,0 +1,34 @@
+table Senhas
+	lineageTag: 500f2167-28c5-4378-b362-08a63aef4f1c
+
+	measure 'Valor Senhas' = SELECTEDVALUE('Senhas'[Senhas], 1)
+		formatString: 0
+		lineageTag: 16ed0988-22c6-459d-a7d6-10f4568d9e70
+
+	measure CHECK =
+			
+			SWITCH(
+			    TRUE(),
+			    HASONEVALUE( 'Tabela Acesso Gestor'[Gestor] ) && [Valor Senhas] = MAX( 'Tabela Acesso Gestor'[Senha] ),"Inicial",
+			    HASONEVALUE( 'Tabela Acesso Gerentes'[Login] ) && [Valor Senhas] = MAX( 'Tabela Acesso Gerentes'[Senha] ),"Inicial","Senha Errada" )
+		lineageTag: 3746c265-dad8-48fc-a2c8-090dedc1334c
+
+	column Senhas
+		formatString: 0
+		lineageTag: 28370800-2c19-44f6-a57b-92591aedbd21
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Senhas = calculated
+		mode: import
+		source = GENERATESERIES(0, 9999, 1)
+
+	annotation PBI_Id = a99eb07e0b614f32a04d4eee696bc94e
+

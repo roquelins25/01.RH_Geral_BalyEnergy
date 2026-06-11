@@ -1,0 +1,621 @@
+table _Medidas
+	lineageTag: 3bf9fe4e-7b3f-4c3b-8ff7-7a82ddb37513
+
+	measure 'TOTAL COLABORADORES' =
+			
+			IF(
+			    HASONEFILTER(D_Calendario[Nome do Mês]),[TOTAL ATIVOS],
+			CALCULATE(
+			    [TOTAL ATIVOS],
+			    D_Calendario[Data] = TODAY()))
+		formatString: 0
+		displayFolder: Tunover\Total
+		lineageTag: 74ffb3dc-7eef-401c-9c8c-a0e73ec7f9e6
+
+	measure 'TOTAL ATIVOS' =
+			
+			CALCULATE(
+			SUM(USU_VIEW_REIS_TURNOVER[Ativos])
+			)
+		formatString: 0
+		displayFolder: Tunover\Total
+		lineageTag: cdf56eea-04c9-4c51-9af4-cc97112eaddc
+
+	measure 'TOTAL ADMITIDOS' =
+			
+			CALCULATE(
+			SUM(USU_VIEW_REIS_TURNOVER[Admitidos]),
+			CROSSFILTER(D_Calendario[Competencia],USU_VIEW_REIS_TURNOVER[Competencia],Both)
+			)
+		formatString: 0
+		displayFolder: Tunover\Admitidos
+		lineageTag: d1806347-272a-4443-9e7c-1460a28c9f01
+
+	measure 'TOTAL DESLIGAMENTOS' =
+			
+			CALCULATE(
+			SUM(USU_VIEW_REIS_TURNOVER[Demitidos]),
+			CROSSFILTER(D_Calendario[Competencia],USU_VIEW_REIS_TURNOVER[Competencia],Both)
+			)
+		formatString: 0
+		displayFolder: Tunover\Desligamentos
+		lineageTag: b0729b9d-761c-4b46-90bc-18cc64dffad8
+
+	measure TURNOVER = ```
+			
+			var vADMI = [CONTRATADOS]
+			var vDEMI = [DESLIGAMENTO]
+			var vsoma = vADMI + vDEMI
+			var vRESUL = DIVIDE(vsoma,2,0)
+			var vTOT = [Headcount] 
+			RETURN
+			DIVIDE(vRESUL,vTOT,0)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Tunover
+		lineageTag: 2bedb2e7-4325-4ba3-a229-c93d5d73fc88
+
+	measure 'ADMITIDOS AoA' =
+			
+			CALCULATE(
+			    [TOTAL ADMITIDOS],
+			    SAMEPERIODLASTYEAR(D_Calendario[Data])
+			)
+		formatString: 0
+		displayFolder: Tunover\Admitidos
+		lineageTag: be40a181-cb65-4e09-b728-4fc0b7fd6d36
+
+	measure '%ADMITIDOS AoA' =
+			
+			DIVIDE(
+			    [ADMITIDOS AoA] - [TOTAL ADMITIDOS],[TOTAL ADMITIDOS],0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Tunover\Admitidos
+		lineageTag: 19461800-87c4-4905-924f-0bcb27bfef18
+
+	measure 'MAX GRAFICO' = ```
+			
+			var veixo = ALLSELECTED(D_Calendario[Mês],D_Calendario[Nome do Mês])
+			var vmax_ad = 
+			MAXX(
+			    veixo, [TOTAL ADMITIDOS])
+			VAR vmax_de =
+			MAXX(
+			    veixo, [TOTAL DESLIGAMENTOS])
+			return
+			IF(
+			     vmax_de > vmax_ad , vmax_de * 1.3,
+			        vmax_ad * 1.3)
+			```
+		formatString: 0
+		displayFolder: Outros
+		lineageTag: d59c8ddc-650b-449e-9553-d8bcca20bcd4
+
+	measure '%DESLIGAMENTOS AoA' =
+			
+			DIVIDE(
+			    [DESLIGAMENTOS AoA] - [TOTAL DESLIGAMENTOS],[TOTAL DESLIGAMENTOS],0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Tunover\Desligamentos
+		lineageTag: f19f80af-5c4b-4f26-9929-9a68b78aca08
+
+	measure 'DESLIGAMENTOS AoA' =
+			
+			CALCULATE(
+			    [TOTAL DESLIGAMENTOS],
+			    SAMEPERIODLASTYEAR(D_Calendario[Data])
+			)
+		formatString: 0
+		displayFolder: Tunover\Desligamentos
+		lineageTag: 69b39d45-92e8-4c87-8dab-64561109ed6e
+
+	measure 'COLABORADORES AoA' =
+			
+			CALCULATE(
+			    SUM(USU_VIEW_REIS_TURNOVER[Ativos]),
+			    SAMEPERIODLASTYEAR(D_Calendario[Data])
+			)
+		formatString: 0
+		displayFolder: Tunover\Total
+		lineageTag: 20380dd2-65c6-423c-bc02-52fc339cd1cd
+
+	measure '%COLABORADORES AoA' =
+			
+			DIVIDE([COLABORADORES AoA] - [TOTAL COLABORADORES],[TOTAL COLABORADORES],0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Tunover\Total
+		lineageTag: a8967ba8-1edf-4f62-82d5-b6d4703cb074
+
+	measure 'TURNOVER AoA' =
+			
+			CALCULATE(
+			    [TURNOVER],
+			    SAMEPERIODLASTYEAR(D_Calendario[Data])
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Tunover
+		lineageTag: d2c0944a-dbcc-4707-a2f8-0c403d466f61
+
+	measure DESLIGAMENTO =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(USU_VIEW_COLAB_INFO[NUMCAD]),
+			    USERELATIONSHIP(USU_VIEW_COLAB_INFO[DATAFA],D_Calendario[Data]),
+			    USU_VIEW_COLAB_INFO[SITAFA] = 7)
+		formatString: 0
+		displayFolder: Colaborador
+		lineageTag: 0ff13ae6-64aa-4590-95c7-621d69cf3b1e
+
+	measure CONTRATADOS =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(USU_VIEW_COLAB_INFO[NUMCAD]),
+			    USERELATIONSHIP(USU_VIEW_COLAB_INFO[DATADM],D_Calendario[Data])
+			)
+		formatString: 0
+		displayFolder: Colaborador
+		lineageTag: 501d9371-e5b4-4577-93c0-60ebcd7e7a59
+
+	measure Headcount = ```
+			
+			var vDatual = MAX(D_Calendario[Data])
+			var vRESULT = 
+			CALCULATE(
+			    [movimento],
+			    FILTER(
+			        ALL(D_Calendario),
+			        D_Calendario[Data] <= vDatual)
+			)
+			return
+			IF(
+			IF(
+			    vDatual > EOMONTH( TODAY(),0),BLANK(),
+			vRESULT) = 0,BLANK(),
+			IF(
+			    vDatual > EOMONTH( TODAY(),0),BLANK(),
+			vRESULT)
+			)
+			```
+		formatString: 0
+		displayFolder: Colaborador
+		lineageTag: 55d14e56-1726-4e91-91f7-41b4a284b25f
+
+	measure movimento =
+			
+			[CONTRATADOS] - [DESLIGAMENTO]
+		formatString: 0
+		displayFolder: Colaborador
+		lineageTag: 21a01faa-e187-4e3f-9f09-8d3f9e578947
+
+	measure 'Contratados AoA' =
+			
+			CALCULATE(
+			    [CONTRATADOS],
+			    SAMEPERIODLASTYEAR(D_Calendario[Data])
+			)
+		formatString: 0
+		displayFolder: Colaborador
+		lineageTag: b820b3c3-3160-4dae-8aa3-35b664a246f4
+
+	measure %CONTRATADOS =
+			
+			DIVIDE([CONTRATADOS] - [Contratados AoA], [Contratados AoA],0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Colaborador
+		lineageTag: 2b541825-0509-4744-98ff-c1fc5e2c6602
+
+	measure 'DESLIGAMENTO AoA' =
+			
+			CALCULATE(
+			    [DESLIGAMENTO],
+			    SAMEPERIODLASTYEAR(D_Calendario[Data])
+			)
+		formatString: 0
+		displayFolder: Colaborador
+		lineageTag: b183c9d9-c49b-4258-b3dc-dd09d9c7e79c
+
+	measure %DESLIGAMENTOS =
+			
+			DIVIDE([DESLIGAMENTO AoA] - [DESLIGAMENTO],[DESLIGAMENTO],0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Colaborador
+		lineageTag: 227fe1ef-76f8-40c7-ab82-4af424eeba89
+
+	measure 'HEADCOUNT AoA' =
+			
+			CALCULATE(
+			    [Headcount],
+			    SAMEPERIODLASTYEAR(D_Calendario[Data])
+			)
+		formatString: 0
+		displayFolder: Colaborador
+		lineageTag: 00441aa4-ad6c-4990-a176-40a138c145e3
+
+	measure %HEADCOUNT =
+			
+			DIVIDE([Headcount] - [HEADCOUNT AoA],[HEADCOUNT AoA],0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Colaborador
+		lineageTag: 5c5c8510-9c20-470d-9551-26c83fe0d693
+
+	measure TURNOVER1 = ```
+			
+			var vADMI = [CONTRATADOS]
+			var vDEMI = [DESLIGAMENTO]
+			var vRESUL = DIVIDE((vDEMI + vADMI),2,0)
+			var vTOT = [Headcount] 
+			RETURN
+			DIVIDE(vRESUL,vTOT,0)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Colaborador
+		lineageTag: 6fcb7f88-23c6-4458-b16d-3ea54e83df4e
+
+	measure 'TURNOVER1 AoA' =
+			
+			CALCULATE(
+			    [TURNOVER1],
+			    SAMEPERIODLASTYEAR(D_Calendario[Data])
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Colaborador
+		lineageTag: 0cd6b480-1e53-4459-a436-c312a2bc2cbc
+
+	measure Salario =
+			IF(
+			    HASONEFILTER( 'Tabela Acesso Gestor'[Gestor] ), BLANK(),
+			            IF(
+			                SELECTEDVALUE( 'Tabela Acesso Gerentes'[ACESSO] ) = "T",
+			            CALCULATE(
+			            SUM(USU_VIEW_COLAB_INFO[VALSAL]),
+			            USU_VIEW_COLAB_INFO[SITAFA] <> 7),
+			            BLANK() ) )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: Colaborador\Salary
+		lineageTag: 140cfb53-583f-416e-be29-fc04c2109b44
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'MÉDIA SALARY' =
+			
+			var vtest =
+			AVERAGEX(
+			SUMMARIZE(
+			    USU_VIEW_COLAB_INFO,
+			    USU_VIEW_COLAB_INFO[TITCAR],
+			    "TOTAL",
+			                CALCULATE(
+			                    DISTINCTCOUNT(USU_VIEW_COLAB_INFO[NUMCAD]),
+			                    USU_VIEW_COLAB_INFO[DATAFA] = BLANK())
+			),[Salario])
+			RETURN
+			
+			DIVIDE([Salario],_Medidas[Qtd. Ativos],0)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: Colaborador\Salary
+		lineageTag: 49b68e49-aeb7-45fb-be91-47b9e6e6f589
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Qtd. Contratações' =
+			
+			CALCULATE(
+			    [CONTRATADOS],
+			    ALLSELECTED(D_Calendario[Ano]))
+		formatString: 0
+		displayFolder: Colaborador\Salary
+		lineageTag: a2d9454d-6793-4c4e-85d7-b5e7bcd89fdd
+
+	measure 'IDADE MÉDIA' =
+			
+			CALCULATE(
+			    AVERAGE(USU_VIEW_COLAB_INFO[Idade]),
+			    ISBLANK(USU_VIEW_COLAB_INFO[DATAFA]),
+			    CROSSFILTER(USU_VIEW_COLAB_INFO[DATAFA],D_Calendario[Data],Both)
+			)
+		displayFolder: Colaborador\Salary
+		lineageTag: 94e91b4b-36b5-4aa3-b591-3e014a301e14
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qtd.Desligamentos' =
+			
+			CALCULATE(
+			   [DESLIGAMENTO],
+			    ALLSELECTED(D_Calendario[Ano]))
+		formatString: 0
+		displayFolder: Colaborador\Salary
+		lineageTag: 0e2279af-5bd2-4a4f-b103-bd2cf62158af
+
+	measure 'Qtd. Ativos' = ```
+			
+			    CALCULATE(
+			        DISTINCTCOUNT(USU_VIEW_COLAB_INFO[NUMCAD]),
+			                USU_VIEW_COLAB_INFO[SITAFA] <> 7 )
+			```
+		formatString: 0
+		displayFolder: Colaborador\Salary
+		lineageTag: 3da794e7-777a-4c7c-9297-2436d0f27645
+
+	measure 'Maior Salário' =
+			
+			MAXX(
+			    USU_VIEW_COLAB_INFO,
+			    [Salario])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: Colaborador\Salary
+		lineageTag: 9751bb61-2b2f-4ba3-92de-99480c5e294d
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Menor Salário' =
+			
+			MINX(
+			    USU_VIEW_COLAB_INFO,
+			    [Salario])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: Colaborador\Salary
+		lineageTag: 51ef8241-ff02-4439-9b90-b5fd380ac09b
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure car_tipsex =
+			
+			IF(
+			    SELECTEDVALUE(USU_VIEW_COLAB_INFO[TIPSEX]) = "Masculino","#0085B2",
+			    "#FF7373")
+		displayFolder: Outros
+		lineageTag: fd796e15-c7fb-4d2c-998d-684082b1ad58
+
+	measure 'horas +' =
+			
+			var vDATAinicial = DATE(2024,05,01)
+			var vDATAfinal = DATE(2025,04,30)
+			
+			RETURN
+			
+			CALCULATE(
+			    SUM(USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[horaapuradaint]),
+			    USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[sinal] = "+",
+			    USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[tipo] = "HORAS EXTRAS")
+		displayFolder: Horas
+		lineageTag: efd35b9b-a3ab-40d3-8f72-962013ba267d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'hora -' =
+			
+			var vDATAinicial = DATE(2024,05,01)
+			var vDATAfinal = DATE(2025,04,30)
+			
+			RETURN
+			
+			CALCULATE(
+			    SUM(USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[horaapuradaint]),
+			    USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[sinal] = "-",
+			    USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[tipo] = "HORAS EXTRAS")
+		displayFolder: Horas
+		lineageTag: 0f879093-279a-4ff9-b99a-b775489252cb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total horas' = ```
+			
+			var vDATAinicial = DATE(2024,05,01)
+			var vDATAfinal = DATE(2025,04,30)
+			
+			 var vmais = 
+			CALCULATE(
+			    SUM(USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[horaapuradaint]),
+			    USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[sinal] = "+",
+			    USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[tipo] = "BANCO DE HORAS",
+			    DATESBETWEEN(D_Calendario[Data],vDATAinicial,vDATAfinal),
+			    FILTER(
+			        ALL(D_Calendario),
+			        D_Calendario[Data] <= MAX(D_Calendario[Data])
+			    )
+			)
+			var vmenos = 
+			CALCULATE(
+			    SUM(USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[horaapuradaint]),
+			    USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[sinal] = "-",
+			    USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[tipo] = "BANCO DE HORAS",
+			    DATESBETWEEN(D_Calendario[Data],vDATAinicial,vDATAfinal),
+			    FILTER(
+			        ALL(D_Calendario),
+			        D_Calendario[Data] <= MAX(D_Calendario[Data])
+			    )
+			)
+			
+			var vTOTAL = vmais - vmenos
+			
+			var vResultadoBANCO = vTOTAL/60
+			-----------------------------------------------------------------------------------------------------------------------------------------------------------
+			 var vmaisEXTRA = 
+			CALCULATE(
+			    SUM(USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[horaapuradaint]),
+			    USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[sinal] = "+",
+			    USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[tipo] = "HORAS EXTRAS")
+			VAR vRESULTADOEXTRA = vmaisEXTRA/60
+			-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+			VAR VRESULT = IF(SELECTEDVALUE(USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[tipo]) = "HORAS EXTRAS",vRESULTADOEXTRA,vResultadoBANCO)
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    SELECTEDVALUE(D_Calendario[Ano]) >= YEAR(TODAY()) && SELECTEDVALUE(D_Calendario[Mês]) > MONTH(TODAY()),BLANK(),
+			VRESULT)
+			```
+		displayFolder: Horas
+		lineageTag: 1c7e2a71-9573-42d8-ad75-9007bd8ce1ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Horas Extras' = ```
+			
+			VAR vHorasDecimal = [Total horas]
+			VAR vHoras = IF(vHorasDecimal > 0 ,INT( vHorasDecimal ), TRUNC( vHorasDecimal ))
+			
+			VAR vMinutosDecimal = 60 * ( vHorasDecimal - vHoras )
+			VAR vMinutos = IF(IF( vMinutosDecimal > 0,INT( vMinutosDecimal ),TRUNC( vMinutosDecimal)) < 0,IF( vMinutosDecimal > 0,INT( vMinutosDecimal ),TRUNC( vMinutosDecimal)) *-1,IF( vMinutosDecimal > 0,INT( vMinutosDecimal ),TRUNC( vMinutosDecimal)))
+			
+			VAR vHH = IF ( LEN ( vHoras ) = 1, "0" & vHoras, vHoras )
+			VAR vMM = IF ( LEN ( vMinutos ) = 1, "0" & vMinutos, vMinutos )
+			VAR vResultado = vHH & ":" & vMM 
+			return
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Total horas]),BLANK(),
+			    SELECTEDVALUE(D_Calendario[Ano]) >= YEAR(TODAY()) && SELECTEDVALUE(D_Calendario[Mês]) > MONTH(TODAY()),BLANK(),
+			vResultado)
+			```
+		displayFolder: Horas
+		lineageTag: f03a73aa-b7d3-4579-b0a1-0b7739717be0
+
+	measure 'Quantidade Fun' =
+			
+			CALCULATE(
+			DISTINCTCOUNT(
+			    USU_VIEW_COLAB_INFO[NUMCAD]),
+			    USU_VIEW_COLAB_INFO[SITAFA] <> 7)
+		formatString: 0
+		displayFolder: Colaborador
+		lineageTag: 4f516111-9cbf-46b4-8ad1-46e13445103a
+
+	measure 'Date range' =
+			
+			CALCULATE(
+			DATEDIFF(
+			    SELECTEDVALUE(USU_VIEW_BATIDAS[HORAS.Column1]),SELECTEDVALUE(USU_VIEW_BATIDAS[HORAS.Column2]),HOUR),
+			    ALLSELECTED(USU_VIEW_BATIDAS[datacc])
+			)
+		formatString: 0
+		lineageTag: 68250800-0472-443d-a6c5-0ce759125ff8
+
+	measure ABSENTEISMO =
+			
+			var vFALTAS = SUM(USU_VIEW_FALTAS[horaapuradaint]) /60
+			
+			var vMAIS = CALCULATE(
+			                SUM(USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[horaapuradaint]),
+			                USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[sinal] = "+",
+			                USU_VIEW_REIS_BANCOHORAS_HORASEXTRAS[tipo] = "HORAS EXTRAS")
+			
+			var vRESULT = DIVIDE(vFALTAS,vMAIS,0)
+			RETURN
+			vRESULT
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ca179c0c-37de-46a4-b8d5-11b0540aae58
+
+	measure '$ Valor Hora' = ```
+			
+			var vHora = 220
+			var vHORAS = 
+			    SUMX(
+			        VALUES(USU_VIEW_COLAB_INFO[NOMFUN]),
+			            DIVIDE([Salario],vHora,0)*[Total horas])
+			RETURN
+			IF(
+			    SELECTEDVALUE(USU_VIEW_COLAB_INFO[Tipo_Hora]) = "Hora Extra",BLANK(),
+			IF(
+			    vHORAS > 0, vHORAS * 1.6,
+			vHORAS)
+			)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 25f067c0-7c24-4f12-ac3b-0ae3f5676935
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '$ Valor Hora Setor' = ```
+			
+			var vBANCO = 
+			CALCULATE(
+			    [$ Valor Hora],
+			    FILTER(
+			        VALUES(USU_VIEW_COLAB_INFO[NOMFUN]),
+			    [Total horas] > 0))
+			RETURN
+			IF(SELECTEDVALUE(USU_VIEW_COLAB_INFO[Tipo_Hora]) = "Hora Extra",[$Vlr Hora Extra],vBANCO)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 1758b02e-abad-4b5f-befc-33af96e01ed4
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Horas Falta' = ```
+			
+			var vFALTAS = 
+			CALCULATE(
+			SUM(USU_VIEW_FALTAS[horaapuradaint]),
+			    USU_VIEW_COLAB_INFO[Tipo_Hora] = "HORA EXTRA") /60
+			
+			VAR vHorasDecimal = vFALTAS
+			VAR vHoras = IF(vHorasDecimal > 0 ,INT( vHorasDecimal ), TRUNC( vHorasDecimal ))
+			
+			VAR vMinutosDecimal = 60 * ( vHorasDecimal - vHoras )
+			VAR vMinutos = IF(IF( vMinutosDecimal > 0,INT( vMinutosDecimal ),TRUNC( vMinutosDecimal)) < 0,IF( vMinutosDecimal > 0,INT( vMinutosDecimal ),TRUNC( vMinutosDecimal)) *-1,IF( vMinutosDecimal > 0,INT( vMinutosDecimal ),TRUNC( vMinutosDecimal)))
+			
+			VAR vHH = IF ( LEN ( vHoras ) = 1, "0" & vHoras, vHoras )
+			VAR vMM = IF ( LEN ( vMinutos ) = 1, "0" & vMinutos, vMinutos )
+			VAR vResultado = vHH & ":" & vMM 
+			return
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(vFALTAS),BLANK(),
+			    SELECTEDVALUE(D_Calendario[Ano]) >= YEAR(TODAY()) && SELECTEDVALUE(D_Calendario[Mês]) > MONTH(TODAY()),BLANK(),
+			vResultado)
+			```
+		lineageTag: ab791301-b974-40ac-b1d8-2f8be39c292a
+
+	measure 'Hora + Banco' = ```
+			
+			
+			VAR vHorasDecimal = [horas +]
+			VAR vHoras = IF(vHorasDecimal > 0 ,INT( vHorasDecimal ), TRUNC( vHorasDecimal ))
+			
+			VAR vMinutosDecimal = 60 * ( vHorasDecimal - vHoras )
+			VAR vMinutos = IF(IF( vMinutosDecimal > 0,INT( vMinutosDecimal ),TRUNC( vMinutosDecimal)) < 0,IF( vMinutosDecimal > 0,INT( vMinutosDecimal ),TRUNC( vMinutosDecimal)) *-1,IF( vMinutosDecimal > 0,INT( vMinutosDecimal ),TRUNC( vMinutosDecimal)))
+			
+			VAR vHH = IF ( LEN ( vHoras ) = 1, "0" & vHoras, vHoras )
+			VAR vMM = IF ( LEN ( vMinutos ) = 1, "0" & vMinutos, vMinutos )
+			VAR vResultado = vHH & ":" & vMM 
+			return
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([horas +]),BLANK(),
+			    SELECTEDVALUE(D_Calendario[Ano]) >= YEAR(TODAY()) && SELECTEDVALUE(D_Calendario[Mês]) > MONTH(TODAY()),BLANK(),
+			vResultado)
+			```
+		lineageTag: 3aebf759-5dca-4587-ae23-ee1fbc0031bf
+
+	measure '$Vlr Hora Extra' =
+			
+			SUM(USU_VIEW_EXTRA_PAGO[valeve])
+		lineageTag: 94e638f3-d827-4812-944a-10fd36b0e407
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '$Vlr Hora Extra A.A' =
+			
+			CALCULATE(
+			    [$Vlr Hora Extra],
+			    SAMEPERIODLASTYEAR(D_Calendario[Data])
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 40ee26a3-85d7-4f63-a5e8-0db65020bf38
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

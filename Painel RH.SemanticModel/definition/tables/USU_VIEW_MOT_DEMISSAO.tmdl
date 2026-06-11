@@ -1,0 +1,33 @@
+table USU_VIEW_MOT_DEMISSAO
+	lineageTag: 7e7ceb99-7f4f-4df7-afcd-b8a927b8dc3a
+
+	column CAUDEM
+		dataType: int64
+		formatString: 0
+		lineageTag: 60d06d3f-7b85-4b93-b74d-e81cb750048e
+		summarizeBy: none
+		sourceColumn: CAUDEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESDEM
+		dataType: string
+		lineageTag: 86d10e93-86d6-4d12-bd36-a09bcf87e4d0
+		summarizeBy: none
+		sourceColumn: DESDEM
+
+		annotation SummarizationSetBy = Automatic
+
+	partition USU_VIEW_MOT_DEMISSAO = m
+		mode: import
+		queryGroup: Bases
+		source =
+				let
+				    Fonte = Sql.Databases("192.168.15.232"),
+				    vetorh = Fonte{[Name="vetorh"]}[Data],
+				    dbo_USU_VIEW_MOT_DEMISSAO = vetorh{[Schema="dbo",Item="USU_VIEW_MOT_DEMISSAO"]}[Data]
+				in
+				    dbo_USU_VIEW_MOT_DEMISSAO
+
+	annotation PBI_ResultType = Table
+

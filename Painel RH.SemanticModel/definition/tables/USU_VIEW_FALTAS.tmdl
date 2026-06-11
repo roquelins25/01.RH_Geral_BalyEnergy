@@ -1,0 +1,118 @@
+table USU_VIEW_FALTAS
+	lineageTag: 85947b02-0ee3-4604-9966-e32d06e83063
+
+	column codccu
+		dataType: string
+		lineageTag: 7b7ab7ca-2c52-4719-8bf1-830bb316b65a
+		summarizeBy: none
+		sourceColumn: codccu
+
+		annotation SummarizationSetBy = Automatic
+
+	column nomccu
+		dataType: string
+		lineageTag: b51dfbb2-0d75-4d94-8a83-5f9a7c4afe3a
+		summarizeBy: none
+		sourceColumn: nomccu
+
+		annotation SummarizationSetBy = Automatic
+
+	column numcad
+		dataType: int64
+		formatString: 0
+		lineageTag: a63352b7-0c4a-41ca-a8c6-93fe794de31a
+		summarizeBy: none
+		sourceColumn: numcad
+
+		annotation SummarizationSetBy = Automatic
+
+	column nomfun
+		dataType: string
+		lineageTag: b1db1264-5f44-482d-a825-718d194d80e1
+		summarizeBy: none
+		sourceColumn: nomfun
+
+		annotation SummarizationSetBy = Automatic
+
+	column horaapurada
+		dataType: string
+		lineageTag: 67d55785-8f65-4891-80a1-d9734dfe9a51
+		summarizeBy: none
+		sourceColumn: horaapurada
+
+		annotation SummarizationSetBy = Automatic
+
+	column horaapuradaint
+		dataType: int64
+		formatString: 0
+		lineageTag: bb277a75-66c3-4519-92e3-e19786b76e01
+		summarizeBy: sum
+		sourceColumn: horaapuradaint
+
+		annotation SummarizationSetBy = Automatic
+
+	column datapu
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d0e69001-40e9-4059-ad19-0fca735e5447
+		summarizeBy: none
+		sourceColumn: datapu
+
+		annotation SummarizationSetBy = Automatic
+
+	column batida_data_hora
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cd83fcf7-40df-491a-b455-e31f10dcd379
+		summarizeBy: none
+		sourceColumn: batida_data_hora
+
+		variation Variation
+			isDefault
+			relationship: 16d19a2b-85be-41a8-9a05-c7879dae7695
+			defaultHierarchy: LocalDateTable_bcda3087-00e4-4f79-a46b-4b66b3c5af3d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Falta
+		dataType: string
+		lineageTag: 9effc173-50dc-4b1b-9b29-309df8c25846
+		summarizeBy: none
+		sourceColumn: Falta
+
+		annotation SummarizationSetBy = Automatic
+
+	column codsit
+		dataType: int64
+		formatString: 0
+		lineageTag: 002dd31d-3f64-439a-8633-51af217fc521
+		summarizeBy: sum
+		sourceColumn: codsit
+
+		annotation SummarizationSetBy = Automatic
+
+	column dessit
+		dataType: string
+		lineageTag: d365c32b-28fc-4d79-a846-64749134d343
+		summarizeBy: none
+		sourceColumn: dessit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition USU_VIEW_FALTAS = m
+		mode: import
+		queryGroup: Bases
+		source =
+				let
+				    Fonte = Sql.Database("192.168.15.232", "vetorh"),
+				    dbo_USU_VIEW_FALTAS = Fonte{[Schema="dbo",Item="USU_VIEW_FALTAS"]}[Data],
+				    #"Personalização Adicionada" = Table.AddColumn(dbo_USU_VIEW_FALTAS, "Falta", each "Falta"),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"Falta", type text}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([codsit] = 15 or [codsit] = 65 or [codsit] = 101 or [codsit] = 102 or [codsit] = 103 or [codsit] = 104 or [codsit] = 105 or [codsit] = 802 or [codsit] = 999))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

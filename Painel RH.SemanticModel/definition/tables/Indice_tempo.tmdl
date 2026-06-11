@@ -1,0 +1,34 @@
+table Indice_tempo
+	lineageTag: b7c708c1-c590-4cb3-a22c-cc6c7d21fbf7
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 979c6f42-a059-4dd8-a743-d9ef5829c073
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO
+		dataType: string
+		lineageTag: 8b6ecb3e-b65a-44ae-a812-e9bd5abd3d7c
+		summarizeBy: none
+		sourceColumn: TEMPO
+		sortByColumn: ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Indice_tempo = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUfJNzcsvVkhJVTBUcMzLV4rViVYyAgobKugqmIBEisFCxkAhU6CQoQFCzAQo5picmZsI1g2TiAUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [ID = _t, TEMPO = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ID", Int64.Type}, {"TEMPO", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

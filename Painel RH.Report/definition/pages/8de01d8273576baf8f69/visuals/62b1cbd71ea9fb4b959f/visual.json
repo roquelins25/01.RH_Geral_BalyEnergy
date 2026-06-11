@@ -1,0 +1,172 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "62b1cbd71ea9fb4b959f",
+  "position": {
+    "x": 0,
+    "y": 80.936768149882909,
+    "z": 1000,
+    "height": 639.06323185011706,
+    "width": 1279.8126463700235
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_COLAB_INFO"
+                    }
+                  },
+                  "Property": "NUMCAD_TEXT"
+                }
+              },
+              "queryRef": "USU_VIEW_COLAB_INFO.NUMCAD_TEXT",
+              "nativeQueryRef": "NUMCAD_TEXT"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_BATIDAS"
+                    }
+                  },
+                  "Property": "datacc"
+                }
+              },
+              "queryRef": "USU_VIEW_BATIDAS.datacc",
+              "nativeQueryRef": "datacc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_BATIDAS"
+                    }
+                  },
+                  "Property": "horarios Geral"
+                }
+              },
+              "queryRef": "USU_VIEW_BATIDAS.horarios Geral",
+              "nativeQueryRef": "horarios Geral"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_BATIDAS"
+                    }
+                  },
+                  "Property": "USU_VIEW_FALTAS.Falta"
+                }
+              },
+              "queryRef": "USU_VIEW_BATIDAS.USU_VIEW_FALTAS.Falta",
+              "nativeQueryRef": "Falta?",
+              "displayName": "Falta?"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_BATIDAS"
+                    }
+                  },
+                  "Property": "USU_VIEW_FALTAS.horaapurada"
+                }
+              },
+              "queryRef": "USU_VIEW_BATIDAS.USU_VIEW_FALTAS.horaapurada",
+              "nativeQueryRef": "Horas Falta",
+              "displayName": "Horas Falta"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "USU_VIEW_BATIDAS"
+                  }
+                },
+                "Property": "datacc"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "353.110247827928D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "USU_VIEW_BATIDAS.horarios Geral"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "457.50441562451283D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "USU_VIEW_COLAB_INFO.NUMCAD_TEXT"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "131.2716733562355D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "USU_VIEW_BATIDAS.datacc"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "118.19192949299702D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "USU_VIEW_BATIDAS.USU_VIEW_FALTAS.Falta"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

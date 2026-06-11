@@ -1,0 +1,50 @@
+table 'Tabela Acesso Gerentes'
+	lineageTag: 8aeba06d-f635-4f7a-9266-8129d6331f12
+
+	column ID
+		dataType: string
+		lineageTag: 64f84977-6bae-4505-9b96-fe239562b65a
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Senha
+		dataType: double
+		lineageTag: 3ced1a8a-e4c3-4b0f-b069-b8a6e5ed4ec2
+		summarizeBy: sum
+		sourceColumn: Senha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ACESSO
+		dataType: string
+		lineageTag: c7b26dbb-a872-4a34-93e6-5fe1a83edd67
+		summarizeBy: none
+		sourceColumn: ACESSO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Login
+		dataType: string
+		lineageTag: d426780b-d3e6-4a27-97a5-6fe5d02da5fa
+		summarizeBy: none
+		sourceColumn: Login
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tabela Acesso Gerentes' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("lZLLCoJAFIZfJVy7UPO6DKMLtIhwJy4mHWLAHJjsiVq06il8sc6JqfQkIwmDzP9/I3M+zHMrlWeuSsFqy7bCJPDgtYD1jQs7t3by1D0urSgZVPMwCDXVyxFbiYY1JRdKQheF3vtjvRyxbAtZAo+uYY9xKpuWHUUtKlZxiF3PTz636VcIL4Xi3b27ydmaq9flY9dxNU5LPLBXsrq+QgB8x8URMli9HLHDBusoDnQ99EDbicNED62JFlprLb83oi4oAfuxeMyKUeNwdiNKRBhZYsXIEkVGVvuaGOmvHwlNFk8=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Login = _t, Senha = _t, ACESSO = _t, ID = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Senha", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

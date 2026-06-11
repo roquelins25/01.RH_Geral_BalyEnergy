@@ -1,0 +1,43 @@
+table Feriados
+	lineageTag: f071990b-5811-46bd-8768-34f79fdb33d1
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7e7f1170-7050-4217-93d4-ae382f2c0abf
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Dia da Semana'
+		dataType: string
+		lineageTag: f985faee-ee1d-40cf-bf82-69ee82b037d4
+		summarizeBy: none
+		sourceColumn: Dia da Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column Feriado
+		dataType: string
+		lineageTag: 038f1108-5b94-4a70-b31a-985b60afa8cb
+		summarizeBy: none
+		sourceColumn: Feriado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Feriados = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("\\server2008\Comp\Bi_Oficial\Projeto Painel diario\base_painel_diario\feriados_nacionais.xls"), null, true),
+				    Plan2 = Fonte{[Name="Plan1"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Plan2, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Data", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

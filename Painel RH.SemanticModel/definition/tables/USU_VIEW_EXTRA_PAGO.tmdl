@@ -1,0 +1,84 @@
+table USU_VIEW_EXTRA_PAGO
+	lineageTag: a3d35ea0-6e48-4120-86f7-cd8036536d4c
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 64eb5fbd-3ae4-41bf-b277-a630817e9951
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: d997fe45-222e-41c0-84d2-0fc5b8cae717
+		summarizeBy: sum
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column numcad
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d9868fc-e398-42d5-ab18-5649702607ad
+		summarizeBy: none
+		sourceColumn: numcad
+
+		annotation SummarizationSetBy = Automatic
+
+	column refeve
+		dataType: double
+		lineageTag: 941e16e6-3d86-46d6-aa9a-9ceea85cbe6b
+		summarizeBy: sum
+		sourceColumn: refeve
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valeve
+		dataType: double
+		lineageTag: 6e576fad-0a2b-4b2e-b146-c49b42921a77
+		summarizeBy: sum
+		sourceColumn: valeve
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deseve
+		dataType: string
+		lineageTag: 702bc200-7b70-46e2-aca7-b3962d3637aa
+		summarizeBy: none
+		sourceColumn: deseve
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 48a69e75-61cd-4c6b-816b-14e4063604ea
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition USU_VIEW_EXTRA_PAGO = m
+		mode: import
+		queryGroup: Bases
+		source =
+				let
+				    Fonte = Sql.Databases("192.168.15.232"),
+				    vetorh = Fonte{[Name="vetorh"]}[Data],
+				    dbo_USU_VIEW_EXTRA_PAGO = vetorh{[Schema="dbo",Item="USU_VIEW_EXTRA_PAGO"]}[Data],
+				    #"Personalização Adicionada" = Table.AddColumn(dbo_USU_VIEW_EXTRA_PAGO, "Data", each Text.Combine({"01/", Text.PadStart(Text.From([Mes], "pt-BR"), 2, "0"), "/", Text.From([Ano], "pt-BR")})),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"Data", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

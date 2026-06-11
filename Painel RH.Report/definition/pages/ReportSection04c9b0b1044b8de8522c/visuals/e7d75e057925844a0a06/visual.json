@@ -1,0 +1,211 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "e7d75e057925844a0a06",
+  "position": {
+    "x": 0,
+    "y": 39.625292740046838,
+    "z": 1000,
+    "height": 680.3747072599532,
+    "width": 1279.8126463700235
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "autoSelectVisualType": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_COLAB_INFO"
+                    }
+                  },
+                  "Property": "NUMCAD_TEXT"
+                }
+              },
+              "queryRef": "USU_VIEW_COLAB_INFO.NUMCAD_TEXT",
+              "nativeQueryRef": "NUMCAD_TEXT"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_BATIDAS"
+                    }
+                  },
+                  "Property": "datacc"
+                }
+              },
+              "queryRef": "USU_VIEW_BATIDAS.datacc",
+              "nativeQueryRef": "datacc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_BATIDAS"
+                    }
+                  },
+                  "Property": "HORAS.Column1"
+                }
+              },
+              "queryRef": "USU_VIEW_BATIDAS.HORAS.Column1",
+              "nativeQueryRef": "HORAS.Column1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_BATIDAS"
+                    }
+                  },
+                  "Property": "HORAS.Column2"
+                }
+              },
+              "queryRef": "USU_VIEW_BATIDAS.HORAS.Column2",
+              "nativeQueryRef": "HORAS.Column2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_BATIDAS"
+                    }
+                  },
+                  "Property": "HORAS.Column3"
+                }
+              },
+              "queryRef": "USU_VIEW_BATIDAS.HORAS.Column3",
+              "nativeQueryRef": "HORAS.Column3"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_BATIDAS"
+                    }
+                  },
+                  "Property": "HORAS.Column4"
+                }
+              },
+              "queryRef": "USU_VIEW_BATIDAS.HORAS.Column4",
+              "nativeQueryRef": "HORAS.Column4"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_BATIDAS"
+                    }
+                  },
+                  "Property": "HORAS.Column5"
+                }
+              },
+              "queryRef": "USU_VIEW_BATIDAS.HORAS.Column5",
+              "nativeQueryRef": "HORAS.Column5"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_BATIDAS"
+                    }
+                  },
+                  "Property": "HORAS.Column6"
+                }
+              },
+              "queryRef": "USU_VIEW_BATIDAS.HORAS.Column6",
+              "nativeQueryRef": "HORAS.Column6"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_BATIDAS"
+                    }
+                  },
+                  "Property": "HORAS.Column7"
+                }
+              },
+              "queryRef": "USU_VIEW_BATIDAS.HORAS.Column7",
+              "nativeQueryRef": "HORAS.Column7"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_BATIDAS"
+                    }
+                  },
+                  "Property": "HORAS.Column8"
+                }
+              },
+              "queryRef": "USU_VIEW_BATIDAS.HORAS.Column8",
+              "nativeQueryRef": "HORAS.Column8"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_BATIDAS"
+                    }
+                  },
+                  "Property": "USU_VIEW_FALTAS.Falta"
+                }
+              },
+              "queryRef": "USU_VIEW_BATIDAS.USU_VIEW_FALTAS.Falta",
+              "nativeQueryRef": "Falta?",
+              "displayName": "Falta?"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "USU_VIEW_BATIDAS"
+                    }
+                  },
+                  "Property": "USU_VIEW_FALTAS.horaapurada"
+                }
+              },
+              "queryRef": "USU_VIEW_BATIDAS.USU_VIEW_FALTAS.horaapurada",
+              "nativeQueryRef": "Horas Falta",
+              "displayName": "Horas Falta"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "USU_VIEW_COLAB_INFO"
+                  }
+                },
+                "Property": "NUMCAD_TEXT"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

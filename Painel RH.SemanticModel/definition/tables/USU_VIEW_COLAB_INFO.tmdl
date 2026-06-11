@@ -1,0 +1,440 @@
+table USU_VIEW_COLAB_INFO
+	lineageTag: f7abc52b-0369-403c-9e3f-ef5eac34b580
+
+	column NOMEMP
+		dataType: string
+		lineageTag: 60813632-43d3-4ff1-8153-7c72923d401e
+		summarizeBy: none
+		sourceColumn: NOMEMP
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPCOL
+		dataType: string
+		lineageTag: 1e305a9d-029c-4415-b79f-83368bf5a4a6
+		summarizeBy: none
+		sourceColumn: TIPCOL
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUMCAD
+		dataType: int64
+		formatString: 0
+		lineageTag: 927e3fed-14a3-41fc-a455-7a552d06abed
+		summarizeBy: none
+		sourceColumn: NUMCAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOMFUN
+		dataType: string
+		lineageTag: 02f0ac3b-6eb8-4740-a27f-eecfc5588787
+		summarizeBy: none
+		sourceColumn: NOMFUN
+
+		annotation SummarizationSetBy = Automatic
+
+	column TITCAR
+		dataType: string
+		lineageTag: 5f24e58c-fb3e-4cbc-8eae-d9488339568c
+		summarizeBy: none
+		sourceColumn: TITCAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODCCU
+		dataType: int64
+		formatString: 0
+		lineageTag: 55330c33-990e-41f7-a6bd-b0740bf21635
+		summarizeBy: none
+		sourceColumn: CODCCU
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"USU_VIEW_COLAB_INFO","TableItemName":"Setores","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column NOMCCU
+		dataType: string
+		lineageTag: 9236177c-485f-4acd-ba84-cff29f3ad9fa
+		summarizeBy: none
+		sourceColumn: NOMCCU
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPSEX
+		dataType: string
+		lineageTag: 287c4984-b694-4736-ac93-09b1b0ad97d0
+		summarizeBy: none
+		sourceColumn: TIPSEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column ESTCIV
+		dataType: string
+		lineageTag: dd2732c5-7b0a-4baf-ba71-9565c3a40fa7
+		summarizeBy: none
+		sourceColumn: ESTCIV
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATADM
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 7fed817b-3de1-48db-b2ae-c2dacd71ef52
+		summarizeBy: none
+		sourceColumn: DATADM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SITAFA
+		dataType: int64
+		lineageTag: d521af59-c9d3-48cc-bd52-18c6169fe0e2
+		summarizeBy: none
+		sourceColumn: SITAFA
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DESSIT
+		dataType: string
+		lineageTag: 75dc9e5c-31f6-43df-b1e6-2a69893b94c5
+		summarizeBy: none
+		sourceColumn: DESSIT
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATAFA
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: dac9c2ed-cd8e-4b50-85f4-7966cdc30533
+		summarizeBy: none
+		sourceColumn: DATAFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column GRAINS
+		dataType: int64
+		formatString: 0
+		lineageTag: c200d1a9-657e-4762-9127-e7c560167fec
+		summarizeBy: sum
+		sourceColumn: GRAINS
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESGRA
+		dataType: string
+		lineageTag: dad27eb0-34a5-40a5-917b-c23e30aee6ec
+		summarizeBy: none
+		sourceColumn: DESGRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATNAS
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c187121b-0a79-4088-91b9-98443dcc5ef7
+		summarizeBy: none
+		sourceColumn: DATNAS
+
+		variation Variation
+			isDefault
+			relationship: 682b09e9-7ff5-44d9-bede-8eb9da1290ce
+			defaultHierarchy: LocalDateTable_857c8a2d-ae1e-4560-85b0-207080b44312.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DESNAC
+		dataType: string
+		lineageTag: e3f26b98-a567-45b6-932d-38f41843f71a
+		summarizeBy: none
+		sourceColumn: DESNAC
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOMLOC
+		dataType: string
+		lineageTag: 27aff16a-8e26-40ba-b3a3-926d9a300521
+		summarizeBy: none
+		sourceColumn: NOMLOC
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALSAL
+		dataType: double
+		lineageTag: c8767bd1-dcc9-4667-b1b6-32fdd649d6a4
+		summarizeBy: sum
+		sourceColumn: VALSAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DESPOS
+		dataType: string
+		lineageTag: aed80648-a172-4e96-b0be-a1640c341570
+		summarizeBy: none
+		sourceColumn: DESPOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATATU
+		dataType: string
+		lineageTag: 1266982e-c5fe-4d63-9268-f13dffd584c7
+		summarizeBy: none
+		sourceColumn: DATATU
+
+		annotation SummarizationSetBy = Automatic
+
+	column Idade
+		dataType: int64
+		formatString: 0
+		lineageTag: 262eb67e-3a50-4053-be00-8dfdb389b9e9
+		summarizeBy: sum
+		sourceColumn: Idade
+
+		annotation SummarizationSetBy = Automatic
+
+	column FaixaEtaria =
+			
+			SWITCH(
+			    TRUE(),
+			    USU_VIEW_COLAB_INFO[Idade] < 18, "1",
+			    USU_VIEW_COLAB_INFO[Idade] >= 18 && USU_VIEW_COLAB_INFO[Idade] < 30, "2",
+			    USU_VIEW_COLAB_INFO[Idade] >= 30 && USU_VIEW_COLAB_INFO[Idade] < 40, "3",
+			    USU_VIEW_COLAB_INFO[Idade] >= 40 && USU_VIEW_COLAB_INFO[Idade] < 50, "4",
+			    USU_VIEW_COLAB_INFO[Idade] >= 50 && USU_VIEW_COLAB_INFO[Idade] < 60, "5",
+			    USU_VIEW_COLAB_INFO[Idade] >= 60, "6"
+			)
+		lineageTag: 709ae3c7-12f2-4722-9ad4-49f519b28940
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column indice =
+			
+			var vANOS =
+			IF(
+			    USU_VIEW_COLAB_INFO[DATAFA] = BLANK(),
+			DATEDIFF(USU_VIEW_COLAB_INFO[DATADM],TODAY(),YEAR),
+			DATEDIFF(USU_VIEW_COLAB_INFO[DATADM],USU_VIEW_COLAB_INFO[DATAFA],YEAR)
+			)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    vANOS < 1,"1",
+			    vANOS >= 1 && vANOS < 4, "2",
+			    vANOS >= 4 && vANOS <10, "3",
+			    "4")
+		lineageTag: 75d832ed-f9c4-4aca-be39-726a7b808c84
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ESCALA_NOTURNA
+		dataType: string
+		lineageTag: 9e613f85-c1db-41dc-afdc-ca11a32fd419
+		summarizeBy: none
+		sourceColumn: ESCALA_NOTURNA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Setores =
+			SWITCH(
+				TRUE,
+				ISBLANK('USU_VIEW_COLAB_INFO'[CODCCU]),
+				"(Em branco)",
+				'USU_VIEW_COLAB_INFO'[CODCCU] IN {185,
+					190,
+					192,
+					210,
+					216,
+					220,
+					230,
+					269,
+					271,
+					1920,
+					1930,
+					1950,
+					4322},
+				"Comercial",
+				'USU_VIEW_COLAB_INFO'[CODCCU] IN {80},
+				"Contabilidade",
+				'USU_VIEW_COLAB_INFO'[CODCCU] IN {30},
+				"Direção Geral",
+				'USU_VIEW_COLAB_INFO'[CODCCU] IN {60,
+					150,
+					160,
+					2193},
+				"Financeiro",
+				'USU_VIEW_COLAB_INFO'[CODCCU] IN {200,
+					260,
+					266,
+					267,
+					1660},
+				"Logística",
+				'USU_VIEW_COLAB_INFO'[CODCCU] IN {91,
+					100,
+					250,
+					290,
+					310,
+					320,
+					350,
+					380,
+					390,
+					400,
+					460,
+					470,
+					480,
+					500,
+					510,
+					520,
+					550,
+					560,
+					570,
+					590,
+					600,
+					610,
+					630,
+					640,
+					650,
+					670,
+					680,
+					690,
+					710,
+					730,
+					750,
+					760,
+					770,
+					790,
+					840,
+					1103,
+					1202,
+					1203,
+					1204,
+					1207,
+					1401,
+					1404,
+					1406,
+					1407,
+					1408,
+					1409,
+					1415,
+					1426,
+					1437,
+					1441,
+					1443,
+					1456,
+					1458,
+					1459,
+					1680,
+					1770,
+					1880,
+					3542,
+					3552,
+					3562,
+					3772},
+				"Produção",
+				'USU_VIEW_COLAB_INFO'[CODCCU] IN {70,
+					90,
+					1102,
+					1106,
+					4262},
+				"RH",
+				'USU_VIEW_COLAB_INFO'[CODCCU] IN {110},
+				"TI",
+				"Outro"
+			)
+		lineageTag: 861289ee-dc58-48ea-b956-dc0a1f560e0d
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "USU_VIEW_COLAB_INFO"
+				          }
+				        },
+				        "Property": "CODCCU"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"u","Entity":"USU_VIEW_COLAB_INFO"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"u"}},"Property":"CODCCU"}}],"GroupItems":[{"DisplayName":"(Em branco)","BlankDefaultPlaceholder":true},{"DisplayName":"Comercial","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"u"}},"Property":"CODCCU"}}],"Values":[[{"Literal":{"Value":"185L"}}],[{"Literal":{"Value":"190L"}}],[{"Literal":{"Value":"192L"}}],[{"Literal":{"Value":"210L"}}],[{"Literal":{"Value":"216L"}}],[{"Literal":{"Value":"220L"}}],[{"Literal":{"Value":"230L"}}],[{"Literal":{"Value":"269L"}}],[{"Literal":{"Value":"271L"}}],[{"Literal":{"Value":"1920L"}}],[{"Literal":{"Value":"1930L"}}],[{"Literal":{"Value":"1950L"}}],[{"Literal":{"Value":"4322L"}}]]}}},{"DisplayName":"Contabilidade","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"u"}},"Property":"CODCCU"}}],"Values":[[{"Literal":{"Value":"80L"}}]]}}},{"DisplayName":"Direção Geral","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"u"}},"Property":"CODCCU"}}],"Values":[[{"Literal":{"Value":"30L"}}]]}}},{"DisplayName":"Financeiro","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"u"}},"Property":"CODCCU"}}],"Values":[[{"Literal":{"Value":"60L"}}],[{"Literal":{"Value":"150L"}}],[{"Literal":{"Value":"160L"}}],[{"Literal":{"Value":"2193L"}}]]}}},{"DisplayName":"Logística","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"u"}},"Property":"CODCCU"}}],"Values":[[{"Literal":{"Value":"200L"}}],[{"Literal":{"Value":"260L"}}],[{"Literal":{"Value":"266L"}}],[{"Literal":{"Value":"267L"}}],[{"Literal":{"Value":"1660L"}}]]}}},{"DisplayName":"Produção","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"u"}},"Property":"CODCCU"}}],"Values":[[{"Literal":{"Value":"91L"}}],[{"Literal":{"Value":"100L"}}],[{"Literal":{"Value":"250L"}}],[{"Literal":{"Value":"290L"}}],[{"Literal":{"Value":"310L"}}],[{"Literal":{"Value":"320L"}}],[{"Literal":{"Value":"350L"}}],[{"Literal":{"Value":"380L"}}],[{"Literal":{"Value":"390L"}}],[{"Literal":{"Value":"400L"}}],[{"Literal":{"Value":"460L"}}],[{"Literal":{"Value":"470L"}}],[{"Literal":{"Value":"480L"}}],[{"Literal":{"Value":"500L"}}],[{"Literal":{"Value":"510L"}}],[{"Literal":{"Value":"520L"}}],[{"Literal":{"Value":"550L"}}],[{"Literal":{"Value":"560L"}}],[{"Literal":{"Value":"570L"}}],[{"Literal":{"Value":"590L"}}],[{"Literal":{"Value":"600L"}}],[{"Literal":{"Value":"610L"}}],[{"Literal":{"Value":"630L"}}],[{"Literal":{"Value":"640L"}}],[{"Literal":{"Value":"650L"}}],[{"Literal":{"Value":"670L"}}],[{"Literal":{"Value":"680L"}}],[{"Literal":{"Value":"690L"}}],[{"Literal":{"Value":"710L"}}],[{"Literal":{"Value":"730L"}}],[{"Literal":{"Value":"750L"}}],[{"Literal":{"Value":"760L"}}],[{"Literal":{"Value":"770L"}}],[{"Literal":{"Value":"790L"}}],[{"Literal":{"Value":"840L"}}],[{"Literal":{"Value":"1103L"}}],[{"Literal":{"Value":"1202L"}}],[{"Literal":{"Value":"1203L"}}],[{"Literal":{"Value":"1204L"}}],[{"Literal":{"Value":"1207L"}}],[{"Literal":{"Value":"1401L"}}],[{"Literal":{"Value":"1404L"}}],[{"Literal":{"Value":"1406L"}}],[{"Literal":{"Value":"1407L"}}],[{"Literal":{"Value":"1408L"}}],[{"Literal":{"Value":"1409L"}}],[{"Literal":{"Value":"1415L"}}],[{"Literal":{"Value":"1426L"}}],[{"Literal":{"Value":"1437L"}}],[{"Literal":{"Value":"1441L"}}],[{"Literal":{"Value":"1443L"}}],[{"Literal":{"Value":"1456L"}}],[{"Literal":{"Value":"1458L"}}],[{"Literal":{"Value":"1459L"}}],[{"Literal":{"Value":"1680L"}}],[{"Literal":{"Value":"1770L"}}],[{"Literal":{"Value":"1880L"}}],[{"Literal":{"Value":"3542L"}}],[{"Literal":{"Value":"3552L"}}],[{"Literal":{"Value":"3562L"}}],[{"Literal":{"Value":"3772L"}}]]}}},{"DisplayName":"RH","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"u"}},"Property":"CODCCU"}}],"Values":[[{"Literal":{"Value":"70L"}}],[{"Literal":{"Value":"90L"}}],[{"Literal":{"Value":"1102L"}}],[{"Literal":{"Value":"1106L"}}],[{"Literal":{"Value":"4262L"}}]]}}},{"DisplayName":"TI","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"u"}},"Property":"CODCCU"}}],"Values":[[{"Literal":{"Value":"110L"}}]]}}},{"DisplayName":"Outro"}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOMESC
+		dataType: string
+		lineageTag: 7525d638-b395-4cbe-aee6-f190e86006a4
+		summarizeBy: none
+		sourceColumn: NOMESC
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAUDEM
+		dataType: int64
+		formatString: 0
+		lineageTag: 375a06df-3879-4ac6-a320-bb66ad635c50
+		summarizeBy: none
+		sourceColumn: CAUDEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_Hora
+		dataType: string
+		lineageTag: af0a485e-4bf1-4bfe-ac1a-86f55640ab8d
+		summarizeBy: none
+		sourceColumn: Tipo_Hora
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUMCAD_TEXT =
+			
+			USU_VIEW_COLAB_INFO[NUMCAD] & " - " & USU_VIEW_COLAB_INFO[NOMFUN]
+		lineageTag: 2e66f49a-bc04-415f-9ee1-c4e525edb811
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coluna =
+			
+			RELATED( 'Tabela Acesso Gestor'[Gestor] )
+		lineageTag: af329a27-a215-4047-996a-08f77c37b3f1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition USU_VIEW_COLAB_INFO = m
+		mode: import
+		queryGroup: Bases
+		source =
+				let
+				    Fonte = Sql.Databases("192.168.15.232"),
+				    vetorh = Fonte{[Name="vetorh"]}[Data],
+				    dbo_USU_VIEW_COLAB_INFO = vetorh{[Schema="dbo",Item="USU_VIEW_COLAB_INFO"]}[Data],
+				    #"Colunas Removidas" = Table.RemoveColumns(dbo_USU_VIEW_COLAB_INFO,{"NUMEMP", "CODCAR", "CODNAC", "NUMLOC", "CODPAI", "NOMPAI", "CODEST", "DESEST", "CODCID", "NOMCID", "CODBAI", "NOMBAI", "ID"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Removidas",{{"DATADM", type date}, {"DATAFA", type date}, {"DATNAS", type date}, {"CODCCU", Int64.Type}}),
+				    #"Idade Inserida" = Table.AddColumn(#"Tipo Alterado", "Idade", each Date.From(DateTime.LocalNow()) - [DATNAS], type duration),
+				    #"Total de Anos Calculado" = Table.TransformColumns(#"Idade Inserida",{{"Idade", each Duration.TotalDays(_) / 365, type number}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Total de Anos Calculado",{{"Idade", Int64.Type}}),
+				    #"Colocar Cada Palavra Em Maiúscula" = Table.TransformColumns(#"Tipo Alterado1",{{"TIPSEX", Text.Proper, type text}, {"TITCAR", Text.Proper, type text}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colocar Cada Palavra Em Maiúscula", {"NUMCAD"})
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

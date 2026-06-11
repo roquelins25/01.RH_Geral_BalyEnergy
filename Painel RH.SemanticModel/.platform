@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Painel RH"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1bb772c5-bfe9-4a12-a047-95dfeb128c2e"
+  }
+}

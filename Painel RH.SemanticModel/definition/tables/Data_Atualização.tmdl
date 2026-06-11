@@ -1,0 +1,31 @@
+table Data_Atualização
+	lineageTag: e011797c-ee9f-48c4-a4f7-d3a4c8fecaa5
+
+	column 'data atualizada'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b04afd86-5080-44b6-bc60-7f982403bdab
+		summarizeBy: none
+		sourceColumn: data atualizada
+
+		variation Variation
+			isDefault
+			relationship: a17391ed-6c21-45d0-9357-6506848456f3
+			defaultHierarchy: LocalDateTable_87a6cb77-b2e8-46a4-ab37-cbedd64db456.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Data_Atualização = m
+		mode: import
+		queryGroup: Bases
+		source =
+				let
+				    Fonte = DateTimeZone.SwitchZone(DateTimeZone.LocalNow(),-3),
+				    #"Convertido para Tabela" = #table(1, {{Fonte}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Convertido para Tabela",{{"Column1", "data atualizada"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"data atualizada", type datetimezone}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Painel RH"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cb379e03-766a-49e3-8caa-95d427d379be"
+  }
+}

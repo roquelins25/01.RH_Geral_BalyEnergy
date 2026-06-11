@@ -1,0 +1,148 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY23SU08",
+      "reportVersionAtImport": {
+        "visual": "1.8.84",
+        "report": "2.0.84",
+        "page": "1.3.84"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Custom9783784942941274.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.84",
+        "report": "2.0.84",
+        "page": "1.3.84"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "PBI_CV_25997FEB_F466_44FA_B562_AC4063283C4C"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY23SU08",
+          "path": "BaseThemes/CY23SU08.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Analise8709972834552102.png",
+          "path": "Analise8709972834552102.png",
+          "type": "Image"
+        },
+        {
+          "name": "Custom9783784942941274.json",
+          "path": "Custom9783784942941274.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "p28883301612508607.png",
+          "path": "p28883301612508607.png",
+          "type": "Image"
+        },
+        {
+          "name": "p428057542385786816.png",
+          "path": "p428057542385786816.png",
+          "type": "Image"
+        },
+        {
+          "name": "pq2616536742843021.png",
+          "path": "pq2616536742843021.png",
+          "type": "Image"
+        },
+        {
+          "name": "reten_ao7323489220257808.png",
+          "path": "reten_ao7323489220257808.png",
+          "type": "Image"
+        },
+        {
+          "name": "RH19649652124732861.png",
+          "path": "RH19649652124732861.png",
+          "type": "Image"
+        },
+        {
+          "name": "RH2940889293726211.png",
+          "path": "RH2940889293726211.png",
+          "type": "Image"
+        },
+        {
+          "name": "RH36309290130357399.png",
+          "path": "RH36309290130357399.png",
+          "type": "Image"
+        },
+        {
+          "name": "RH49803625967110376.png",
+          "path": "RH49803625967110376.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultFilterActionIsDataFilter": true,
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true,
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "95b8caeb0249aab2d72d",
+  "position": {
+    "x": 562.13457076566124,
+    "y": 89.373549883990776,
+    "z": 10000,
+    "height": 97.7262180974478,
+    "width": 230.53364269141531,
+    "tabOrder": 12000
+  },
+  "visualGroup": {
+    "displayName": "Total Colabores",
+    "groupMode": "ScaleMode"
+  }
+}

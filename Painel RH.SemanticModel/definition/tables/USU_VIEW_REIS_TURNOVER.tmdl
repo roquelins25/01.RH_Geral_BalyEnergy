@@ -1,0 +1,69 @@
+table USU_VIEW_REIS_TURNOVER
+	lineageTag: 0f79c0e6-36ea-429f-8663-548c1c33b2d4
+
+	column Competencia
+		dataType: string
+		lineageTag: d323b86c-5b97-47a5-804f-e58c3202a25d
+		summarizeBy: none
+		sourceColumn: Competencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Admitidos
+		dataType: int64
+		formatString: 0
+		lineageTag: e9128338-d28c-400b-9727-4b9587b3da58
+		summarizeBy: none
+		sourceColumn: Admitidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Demitidos
+		dataType: int64
+		formatString: 0
+		lineageTag: 83d39319-f718-4fdc-b030-b506280e08d4
+		summarizeBy: none
+		sourceColumn: Demitidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ativos
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f5ce38f-70c8-482a-92b1-f31da45fc944
+		summarizeBy: none
+		sourceColumn: Ativos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: f1d415d6-2a08-486f-ac70-b2385de7a698
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 81c090d0-16c3-4300-9e50-a58a648bd07e
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition USU_VIEW_REIS_TURNOVER = m
+		mode: import
+		queryGroup: Bases
+		source =
+				let
+				    Fonte = Sql.Databases("192.168.15.232"),
+				    vetorh = Fonte{[Name="vetorh"]}[Data],
+				    dbo_USU_VIEW_REIS_TURNOVER = vetorh{[Schema="dbo",Item="USU_VIEW_REIS_TURNOVER"]}[Data]
+				in
+				    dbo_USU_VIEW_REIS_TURNOVER
+
+	annotation PBI_ResultType = Table
+
